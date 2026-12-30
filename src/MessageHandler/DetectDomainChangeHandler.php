@@ -117,9 +117,9 @@ final readonly class DetectDomainChangeHandler
                     'username' => $watchlist->getUser()->getUserIdentifier(),
                 ]);
 
-                $this->chatNotificationService->sendChatNotification($watchlist, $notification);
+                $sent = $this->chatNotificationService->trySendChatNotification($watchlist, $notification);
                 if ($this->influxdbEnabled) {
-                    $this->influxdbService->addDomainNotificationPoint($domain, 'chat', true);
+                    $this->influxdbService->addDomainNotificationPoint($domain, 'chat', $sent);
                 }
             }
 
@@ -161,10 +161,10 @@ final readonly class DetectDomainChangeHandler
                     'username' => $watchlist->getUser()->getUserIdentifier(),
                 ]);
 
-                $this->chatNotificationService->sendChatNotification($watchlist, $notification);
+                $sent = $this->chatNotificationService->trySendChatNotification($watchlist, $notification);
 
                 if ($this->influxdbEnabled) {
-                    $this->influxdbService->addDomainNotificationPoint($domain, 'chat', true);
+                    $this->influxdbService->addDomainNotificationPoint($domain, 'chat', $sent);
                 }
             }
 

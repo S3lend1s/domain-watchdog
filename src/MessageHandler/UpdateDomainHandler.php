@@ -168,15 +168,12 @@ final readonly class UpdateDomainHandler
                 ]);
 
                 $notification = new DomainDeletedNotification($this->sender, $domain);
-                foreach ($domain->getWatchlists() as $subscriber) {
-                    if (!$subscriber->isEnabled()) {
-                        continue;
-                    }
-                    $addresses = $subscriber->getNotificationAddresses() ?: [$subscriber->getUser()->getEmail()];
+                if ($watchlist->isEnabled()) {
+                    $addresses = $watchlist->getNotificationAddresses() ?: [$watchlist->getUser()->getEmail()];
                     foreach ($addresses as $address) {
                         $this->mailer->send($notification->asEmailMessage(new Recipient($address))->getMessage());
                     }
-                    $this->chatNotificationService->sendChatNotification($subscriber, $notification);
+                    $this->chatNotificationService->trySendChatNotification($watchlist, $notification);
                 }
             }
 
