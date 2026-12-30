@@ -1,11 +1,12 @@
+import {emailSeparators, notificationEmails} from './notificationEmails'
 import type { FormInstance, SelectProps} from 'antd'
 import {Button, Form, Input, Select, Space, Tag, Tooltip, Typography} from 'antd'
 import {t} from 'ttag'
 import {ApiOutlined, MinusCircleOutlined, PlusOutlined} from '@ant-design/icons'
 import React from 'react'
-import type {Connector} from '../../../utils/api/connectors'
+import {type Connector, isCloudProvider} from '../../../utils/api/connectors'
 import {
-    rdapDomainStatusCodeDetailTranslation,
+    rdapDomainStatusCodeDetailTranslation, rdapStatusLabel,
     rdapEventDetailTranslation,
     rdapEventNameTranslation
 } from '../../../utils/functions/rdapTranslation'
@@ -28,13 +29,16 @@ const formItemLayout = {
     }
 }
 
-export function WatchlistForm({form, connectors, onFinish, isCreation}: {
+export function WatchlistForm({form, connectors, onFinish, isCreation, watchlist}: {
     form: FormInstance
     connectors: Array<Connector & { id: string }>
     onFinish: (values: { domains: string[], trackedEvents: string[], trackedEppStatus: string[], token: string }) => void
     isCreation: boolean,
     watchlist?: Watchlist,
 }) {
+    const selectedId = Form.useWatch('connector', form)
+    const selected = connectors.find(c => c.id === selectedId)
+    const cloud = isCloudProvider(selected?.provider)
     const rdapEventNameTranslated = rdapEventNameTranslation()
     const rdapEventDetailTranslated = rdapEventDetailTranslation()
     const rdapDomainStatusCodeDetailTranslated = rdapDomainStatusCodeDetailTranslation()
@@ -86,7 +90,7 @@ export function WatchlistForm({form, connectors, onFinish, isCreation}: {
                     onClose={onClose}
                     style={{marginInlineEnd: 4}}
                 >
-                    {value}
+                    {rdapStatusLabel(value)}
                 </Tag>
             </Tooltip>
         )
@@ -98,6 +102,9 @@ export function WatchlistForm({form, connectors, onFinish, isCreation}: {
             form={form}
             onFinish={onFinish}
             initialValues={{
+                cloudAutoBuy: false,
+                notificationEmail: notificationEmails(watchlist?.notificationEmail),
+                queryProvider: watchlist?.queryProvider ?? 'auto',
                 trackedEvents: ['last changed', 'transfer', 'deletion'],
                 trackedEppStatus: ['auto renew period', 'redemption period', 'pending delete', 'client hold', 'server hold']
         }}
@@ -126,11 +133,36 @@ export function WatchlistForm({form, connectors, onFinish, isCreation}: {
                     autoFocus
                 />
             </Form.Item>
+            <Form.Item
+                {...formItemLayout}
+                label={t`收件邮箱`}
+                name='notificationEmail'
+                extra='多个邮箱用逗号或分号分隔。填写后，每次检测到变化都会发送汇总邮件，不受下方事件筛选限制。留空时按筛选通知账户邮箱。'
+                normalize={notificationEmails}
+                rules={[{type: 'array', defaultField: {type: 'email', message: t`请输入有效的邮箱地址`}}]}
+            >
+                <Select mode='tags' allowClear tokenSeparators={emailSeparators} placeholder={t`可选，留空使用默认邮箱`}/>
+            </Form.Item>
+            <Form.Item
+                {...formItemLayout}
+                label={t`查询提供商`}
+                name='queryProvider'
+                extra={t`自动模式下，.cn 域名使用 CNNIC，其他域名使用 RDAP。`}
+            >
+                <Select options={[
+                    {value: 'auto', label: t`自动`},
+                    {value: 'rdap', label: 'RDAP'},
+                    {value: 'cnnic', label: 'CNNIC'}
+                ]}/>
+            </Form.Item>
             <Form.List
                 name='domains'
                 rules={[
                     {
                         validator: async (_, domains) => {
+                            if (form.getFieldValue('queryProvider') === 'cnnic' && domains?.some((d: string) => d && !d.toLowerCase().endsWith('.cn'))) {
+                                throw new Error('CNNIC 只支持 .cn 域名，混合列表请选择自动模式')
+                            }
                             if (!domains || domains.length < 1) {
                                 throw new Error(t`At least one domain name`)
                             }
@@ -234,7 +266,7 @@ export function WatchlistForm({form, connectors, onFinish, isCreation}: {
                     options={Object.keys(rdapDomainStatusCodeDetailTranslated).map(e => ({
                         value: e,
                         title: rdapDomainStatusCodeDetailTranslated[e as keyof typeof rdapDomainStatusCodeDetailTranslated] || undefined,
-                        label: e
+                        label: rdapStatusLabel(e)
                     }))}
                 />
             </Form.Item>
@@ -250,9 +282,10 @@ export function WatchlistForm({form, connectors, onFinish, isCreation}: {
                     md: {span: 12},
                     sm: {span: 20}
                 }}
-                help={t`Please make sure the connector information is valid to purchase a domain that may be available soon.`}
+                help={cloud ? '关闭自动购买时仅查询域名可注册性。' : t`Please make sure the connector information is valid to purchase a domain that may be available soon.`}
             >
                 <Select
+                    onChange={() => form.setFieldValue('cloudAutoBuy', false)}
                     showSearch
                     allowClear
                     placeholder={t`Connector`}

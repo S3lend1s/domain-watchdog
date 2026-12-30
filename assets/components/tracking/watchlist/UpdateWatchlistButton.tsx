@@ -1,6 +1,7 @@
 import {Drawer, Form, Typography} from 'antd'
 import {t} from 'ttag'
 import {WatchlistForm} from './WatchlistForm'
+import {notificationEmails} from './notificationEmails'
 import React, {useState} from 'react'
 import {EditOutlined} from '@ant-design/icons'
 import type {Connector} from '../../../utils/api/connectors'
@@ -33,10 +34,13 @@ export function UpdateWatchlistButton({watchlist, onUpdateWatchlist, connectors}
                     form.setFields([
                         {name: 'token', value: watchlist.token},
                         {name: 'name', value: watchlist.name},
+                        {name: 'cloudAutoBuy', value: watchlist.cloudAutoBuy ?? false},
                         {name: 'connector', value: watchlist.connector?.id},
                         {name: 'domains', value: watchlist.domains.map(d => d.ldhName)},
                         {name: 'trackedEvents', value: watchlist.trackedEvents},
                         {name: 'trackedEppStatus', value: watchlist.trackedEppStatus},
+                        {name: 'notificationEmail', value: notificationEmails(watchlist.notificationEmail)},
+                        {name: 'queryProvider', value: watchlist.queryProvider ?? 'auto'},
                         {name: 'dsn', value: watchlist.dsn}
                     ])
                 }}

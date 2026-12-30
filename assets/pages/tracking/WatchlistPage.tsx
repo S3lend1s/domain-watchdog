@@ -11,17 +11,23 @@ import { getConnectors} from '../../utils/api/connectors'
 import {showErrorAPI} from '../../utils/functions/showErrorAPI'
 import {CreateWatchlistButton} from "../../components/tracking/watchlist/CreateWatchlistButton"
 
-interface FormValuesType {
+interface FormValuesType extends Pick<Watchlist, 'queryProvider'> {
+    notificationEmail?: string[]
     name?: string
     domains: string[]
     trackedEvents: string[]
     trackedEppStatus: string[]
+    cloudAutoBuy?: boolean
     connector?: string
     dsn?: string[]
 }
 
 const getRequestDataFromFormCreation = (values: FormValuesType) =>
-    ({        name: values.name,
+    ({
+        cloudAutoBuy: !!values.connector && values.cloudAutoBuy === true,
+        name: values.name,
+        notificationEmail: values.notificationEmail?.join(',') || null,
+        queryProvider: values.queryProvider ?? 'auto',
         domains: values.domains.map(d => '/api/domains/' + d.toLowerCase()),
         trackedEvents: values.trackedEvents,
         trackedEppStatus: values.trackedEppStatus,
@@ -46,7 +52,8 @@ export default function WatchlistPage() {
 
     const onUpdateWatchlist = async (values: FormValuesType & { token: string }) => await putWatchlist({
             token: values.token,
-            ...getRequestDataFromFormCreation(values)
+            ...getRequestDataFromFormCreation(values),
+            enabled: watchlists?.find(item => item.token === values.token)?.enabled ?? false
         }
     ).then(() => {
         refreshWatchlists()

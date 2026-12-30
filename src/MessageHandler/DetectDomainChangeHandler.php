@@ -28,6 +28,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Mime\Address;
+use Symfony\Component\Mime\Email;
 use Symfony\Component\Notifier\Recipient\Recipient;
 
 #[AsMessageHandler]
@@ -64,7 +65,21 @@ final readonly class DetectDomainChangeHandler
         $watchlist = $this->watchlistRepository->findOneBy(['token' => $message->watchlistToken]);
         /** @var Domain $domain */
         $domain = $this->domainRepository->findOneBy(['ldhName' => $message->ldhName]);
+        if (!$watchlist?->isEnabled() || !$domain || !$domain->getWatchlists()->contains($watchlist)) {
+            return;
+        }
+
+        $notificationEmail = $watchlist->getNotificationEmail();
         $recipient = new Recipient($watchlist->getUser()->getEmail());
+        if (!empty($message->changes)) {
+            foreach ($watchlist->getNotificationAddresses() as $address) {
+                $this->mailer->send((new Email())
+                    ->from($this->sender)
+                    ->to($address)
+                    ->subject('域名变化：'.$message->ldhName)
+                    ->text($watchlist->getName()."\n".$message->ldhName."\n\n".implode("\n", $message->changes)));
+            }
+        }
 
         /*
          * For each new event whose date is after the domain name update date (before the current domain name update)
@@ -74,7 +89,8 @@ final readonly class DetectDomainChangeHandler
         $newEvents = $this->domainEventRepository->findNewDomainEvents($domain, $message->updatedAt);
 
         foreach ($newEvents as $event) {
-            if (!in_array($event->getAction(), $watchlist->getTrackedEvents())) {
+            $tracked = in_array($event->getAction(), $watchlist->getTrackedEvents());
+            if (!$tracked) {
                 continue;
             }
 
@@ -86,10 +102,11 @@ final readonly class DetectDomainChangeHandler
                 'username' => $watchlist->getUser()->getUserIdentifier(),
             ]);
 
-            $this->mailer->send($notification->asEmailMessage($recipient)->getMessage());
-
-            if ($this->influxdbEnabled) {
-                $this->influxdbService->addDomainNotificationPoint($domain, 'email', true);
+            if (null === $notificationEmail) {
+                $this->mailer->send($notification->asEmailMessage($recipient)->getMessage());
+                if ($this->influxdbEnabled) {
+                    $this->influxdbService->addDomainNotificationPoint($domain, 'email', true);
+                }
             }
 
             $webhookDsn = $watchlist->getWebhookDsn();
@@ -112,10 +129,11 @@ final readonly class DetectDomainChangeHandler
         /** @var DomainStatus $domainStatus */
         $domainStatus = $this->domainStatusRepository->findNewDomainStatus($domain, $message->updatedAt);
 
-        if (null !== $domainStatus && count(array_intersect(
+        $tracked = null !== $domainStatus && count(array_intersect(
             $watchlist->getTrackedEppStatus(),
             [...$domainStatus->getAddStatus(), ...$domainStatus->getDeleteStatus()]
-        ))) {
+        ));
+        if (null !== $domainStatus && $tracked) {
             $notification = new DomainStatusUpdateNotification($this->sender, $domain, $domainStatus);
 
             $this->logger->info('New domain status has been detected on this domain name : an email is sent to user', [
@@ -126,10 +144,11 @@ final readonly class DetectDomainChangeHandler
                 'username' => $watchlist->getUser()->getUserIdentifier(),
             ]);
 
-            $this->mailer->send($notification->asEmailMessage($recipient)->getMessage());
-
-            if ($this->influxdbEnabled) {
-                $this->influxdbService->addDomainNotificationPoint($domain, 'email', true);
+            if (null === $notificationEmail) {
+                $this->mailer->send($notification->asEmailMessage($recipient)->getMessage());
+                if ($this->influxdbEnabled) {
+                    $this->influxdbService->addDomainNotificationPoint($domain, 'email', true);
+                }
             }
 
             $webhookDsn = $watchlist->getWebhookDsn();
@@ -152,7 +171,7 @@ final readonly class DetectDomainChangeHandler
             $this->statService->incrementStat('stats.alert.sent');
         }
 
-        if ($watchlist->getConnector()) {
+        if ($watchlist->getConnector() && !$watchlist->getConnector()->getProvider()->isCloud()) {
             $this->updateDomainPurchaseFailure($domain, $watchlist->getConnector(), $message);
         }
     }

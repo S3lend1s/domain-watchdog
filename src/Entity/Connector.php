@@ -42,7 +42,7 @@ use Symfony\Component\Uid\Uuid;
                 'summary' => 'Create a Connector',
                 'description' => 'This endpoint allows you to create a cConnector from the information you provide in the request payload.',
             ],
-            normalizationContext: ['groups' => ['connector:create', 'connector:list']],
+            normalizationContext: ['groups' => 'connector:list'],
             denormalizationContext: ['groups' => 'connector:create'],
             processor: ConnectorCreateProcessor::class
         ),
@@ -117,6 +117,12 @@ class Connector
         $this->user = $user;
 
         return $this;
+    }
+
+    #[Groups(['connector:list', 'watchlist:list', 'watchlist:item'])]
+    public function getHasRegistrationTemplate(): bool
+    {
+        return $this->provider?->isCloud() && !empty($this->authData['templateId']);
     }
 
     public function getAuthData(): array

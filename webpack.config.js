@@ -8,6 +8,12 @@ if (!Encore.isRuntimeEnvironmentConfigured()) {
 
 Encore
     // directory where compiled assets will be stored
+    .configureDefinePlugin(options => {
+        // Bundle the catalog so even module-level labels are translated on first render.
+        options.WATCHDOG_ZH = require('node:child_process').execSync(
+            'ttag po2json translations/zh.po', {encoding: 'utf8'}
+        ).trim();
+    })
     .setOutputPath('public/build/')
     // public path used by the web server to access the output path
     .setPublicPath('/build')

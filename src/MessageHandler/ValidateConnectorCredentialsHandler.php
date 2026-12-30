@@ -42,7 +42,11 @@ final readonly class ValidateConnectorCredentialsHandler
 
                 /** @var AbstractProvider $providerClient */
                 $providerClient = $this->locator->get($provider->getConnectorProvider());
-                $providerClient->authenticate($connector->getAuthData());
+                if ($provider->isCloud()) {
+                    $providerClient->validate($connector);
+                } else {
+                    $providerClient->authenticate($connector->getAuthData());
+                }
             } catch (\Exception) {
                 $email = $connector->getUser()->getEmail();
                 $this->mailer->send(

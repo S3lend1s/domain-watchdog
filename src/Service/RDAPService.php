@@ -89,6 +89,7 @@ class RDAPService
         #[Autowire(param: 'influxdb_enabled')]
         private readonly bool $influxdbEnabled,
         private readonly DomainStatusRepository $domainStatusRepository,
+        private readonly CnnicWhoisClient $cnnic,
     ) {
     }
 
@@ -124,7 +125,7 @@ class RDAPService
      * @throws UnknownRdapServerException
      * @throws \Exception
      */
-    public function registerDomain(string $fqdn): Domain
+    public function registerDomain(string $fqdn, string $provider = 'auto'): Domain
     {
         $idnDomain = RDAPService::convertToIdn($fqdn);
         $tld = $this->getTld($idnDomain);
@@ -133,10 +134,19 @@ class RDAPService
             'ldhName' => $idnDomain,
         ]);
 
-        $rdapServer = $this->fetchRdapServer($tld);
+        $useCnnic = 'cnnic' === $provider || ('auto' === $provider && 'cn' === $tld->getTld());
+        $rdapServer = $useCnnic ? null : $this->fetchRdapServer($tld);
         $domain = $this->domainRepository->findOneBy(['ldhName' => $idnDomain]);
 
-        $rdapData = $this->fetchRdapResponse($rdapServer, $idnDomain, $domain);
+        if (null === $rdapServer) {
+            try {
+                $rdapData = $this->cnnic->lookup($idnDomain);
+            } catch (DomainNotFoundException $e) {
+                throw $this->handleRdapException($e, $idnDomain, $domain, null);
+            }
+        } else {
+            $rdapData = $this->fetchRdapResponse($rdapServer, $idnDomain, $domain);
+        }
         $this->em->beginTransaction();
 
         if (null === $domain) {
@@ -276,7 +286,8 @@ class RDAPService
     private function handleRdapException(\Exception $e, string $idnDomain, ?Domain $domain, ?ResponseInterface $response): \Exception
     {
         if (
-            ($e instanceof ClientException && Response::HTTP_NOT_FOUND === $e->getResponse()->getStatusCode())
+            $e instanceof DomainNotFoundException
+            || ($e instanceof ClientException && Response::HTTP_NOT_FOUND === $e->getResponse()->getStatusCode())
             || ($e instanceof TransportExceptionInterface && null !== $response && !in_array('content-length', $response->getHeaders(false)) && 404 === $response->getStatusCode())
         ) {
             if (null !== $domain) {

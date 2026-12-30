@@ -3,7 +3,7 @@ import {jt, t} from 'ttag'
 import {DeleteFilled} from '@ant-design/icons'
 import React from 'react'
 import type {Connector} from '../../../utils/api/connectors'
-import {ConnectorProvider, deleteConnector} from '../../../utils/api/connectors'
+import {ConnectorProvider, deleteConnector, isCloudProvider} from '../../../utils/api/connectors'
 import {providersConfig} from "../../../utils/providers"
 
 const {useToken} = theme
@@ -23,7 +23,7 @@ export function ConnectorsList({connectors, onDelete}: { connectors: ConnectorEl
             <Divider/>
             {connectors.map(connector => {
                     const createdAt = <Typography.Text strong key={"createdAt"}>
-                        {new Date(connector.createdAt).toLocaleString()}
+                        {new Date(connector.createdAt).toLocaleString('zh-CN')}
                     </Typography.Text>
                     const {watchlistCount} = connector
                     const connectorName = Object.keys(ConnectorProvider).find(p => ConnectorProvider[p as keyof typeof ConnectorProvider] === connector.provider)
@@ -48,7 +48,9 @@ export function ConnectorsList({connectors, onDelete}: { connectors: ConnectorEl
                             {contextHolder}
                             <Typography.Paragraph>{jt`Creation date: ${createdAt}`}</Typography.Paragraph>
                             <Typography.Paragraph>{t`Used in: ${watchlistCount} Watchlist`}</Typography.Paragraph>
-                            <Card.Meta description={
+                            <Card.Meta description={isCloudProvider(connector.provider)
+                                ? (connector.hasRegistrationTemplate ? '已配置注册模板，自动购买由各监控列表单独控制。' : '未配置注册模板，仅查询可注册性。')
+                                :
                                 <>
                                     {t`You can stop using a connector at any time. To delete a connector, you must remove it from each linked Watchlist.
 The creation date corresponds to the date on which you consented to the creation of the connector and on which you declared in particular that you fulfilled the conditions of use of the supplier's API, waived the right of withdrawal and were of the minimum age to consent to these conditions.`}

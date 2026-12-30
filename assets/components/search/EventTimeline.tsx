@@ -10,7 +10,7 @@ import {t} from "ttag"
 import type {TimeLineItemProps} from "antd/lib/timeline/TimelineItem"
 
 function getWhoisRemoveTimelineEvent(whoisRemoveDateEstimate: Date, withRenewalPeriod?: boolean) {
-    const locale = navigator.language.split('-')[0]
+    const locale = 'zh-CN'
     const sm = useBreakpoint('sm')
     const eventName = withRenewalPeriod === undefined ? t`Estimated removal` : withRenewalPeriod ? t`Estimated removal (incl. renewal)` : t`Estimated removal (excl. renewal)`
     const eventDetail = t`Estimated WHOIS removal date. This is the latest date this record would be deleted, according to ICANN's standard lifecycle. Note that some registries have their own lifecycles.`
@@ -49,7 +49,7 @@ export function EventTimeline({events, expiresInDays, isRenewalPeriod}: {
     const sm = useBreakpoint('sm')
     const sortedEvents = events.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
-    const locale = navigator.language.split('-')[0]
+    const locale = 'zh-CN'
     const rdapEventNameTranslated = rdapEventNameTranslation()
     const rdapEventDetailTranslated = rdapEventDetailTranslation()
     const items: (TimeLineItemProps & { date: Date })[] = []

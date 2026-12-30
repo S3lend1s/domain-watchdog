@@ -45,6 +45,14 @@ readonly class WatchlistUpdateProcessor implements ProcessorInterface
     {
         /** @var User $user */
         $user = $this->security->getUser();
+        if ('cnnic' === $data->getQueryProvider()) {
+            foreach ($data->getDomains() as $domain) {
+                if (!str_ends_with($domain->getLdhName(), '.cn')) {
+                    throw new BadRequestHttpException('CNNIC 只支持 .cn 域名，混合列表请选择自动模式');
+                }
+            }
+        }
+
         $data->setUser($user)->setToken($uriVariables['token'] ?? $data->getToken());
 
         if ($this->parameterBag->get('limited_features')) {
@@ -90,6 +98,9 @@ readonly class WatchlistUpdateProcessor implements ProcessorInterface
 
         $this->chatNotificationService->sendChatNotification($data, new TestChatNotification());
 
+        if (!$data->getConnector()?->getProvider()?->isCloud()) {
+            $data->setCloudAutoBuy(false);
+        }
         if ($connector = $data->getConnector()) {
             if (!$user->getConnectors()->contains($connector)) {
                 $this->logger->notice('Connector does not belong to the user', [
@@ -98,6 +109,15 @@ readonly class WatchlistUpdateProcessor implements ProcessorInterface
                 ]);
 
                 throw new AccessDeniedHttpException('You cannot create a Watchlist with a connector that does not belong to you');
+            }
+
+            if ($connector->getProvider()->isCloud()) {
+                if ($data->isCloudAutoBuy() && !$connector->getHasRegistrationTemplate()) {
+                    throw new BadRequestHttpException('开启自动购买需要配置域名注册模板。');
+                }
+                $this->persistProcessor->process($data, $operation, $uriVariables, $context);
+
+                return $data;
             }
 
             /** @var Domain $domain */

@@ -2,6 +2,8 @@ import {request} from './index'
 import type {ConnectorElement} from '../../components/tracking/connector/ConnectorsList'
 
 export enum ConnectorProvider {
+    阿里云 = 'aliyun',
+    腾讯云 = 'tencent',
     OVHcloud = 'ovh',
     Gandi = 'gandi',
     AutoDNS = 'autodns',
@@ -10,9 +12,14 @@ export enum ConnectorProvider {
     EPP = 'epp'
 }
 
+export function isCloudProvider(provider?: ConnectorProvider) {
+    return provider === ConnectorProvider.阿里云 || provider === ConnectorProvider.腾讯云
+}
+
 export interface Connector {
+    hasRegistrationTemplate?: boolean
     provider: ConnectorProvider
-    authData: Record<string, Record<string, string>>,
+    authData: Record<string, string | Record<string, string>>,
 
     objURI?: { key: string, value: string }[],
     extURI?: { key: string, value: string }[]

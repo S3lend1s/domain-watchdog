@@ -1,0 +1,1565 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh\n"
+
+#: assets/App.tsx:121
+msgid "Unable to contact the server, please reload the page."
+msgstr "无法连接服务器，请刷新页面。"
+
+#: assets/App.tsx:135
+msgid ""
+"Please log in to access all features, monitor domains, and manage your "
+"Connectors."
+msgstr "请登录以使用全部功能、监控域名和管理连接器。"
+
+#: assets/App.tsx:136
+#: assets/components/Sider.tsx:158
+#: assets/pages/LoginPage.tsx:36
+#: assets/pages/LoginPage.tsx:50
+msgid "Log in"
+msgstr "登录"
+
+#: assets/App.tsx:191
+msgid "TOS"
+msgstr "服务条款"
+
+#: assets/App.tsx:193
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
+#: assets/App.tsx:194
+msgid "FAQ"
+msgstr "常见问题"
+
+#: assets/App.tsx:198
+msgid "Documentation"
+msgstr "文档"
+
+#: assets/App.tsx:203
+msgid "Source code"
+msgstr "源代码"
+
+#: assets/App.tsx:208
+msgid "Submit an issue"
+msgstr "提交问题"
+
+#: assets/App.tsx:212
+#, javascript-format
+msgid ""
+"${ ProjectLink } is an open source project distributed under the ${ "
+"LicenseLink } license."
+msgstr "${ ProjectLink } 是按 ${ LicenseLink } 许可证发布的开源项目。"
+
+#: assets/components/LoginForm.tsx:53
+#: assets/components/RegisterForm.tsx:37
+msgid "Email address"
+msgstr "电子邮箱"
+
+#: assets/components/LoginForm.tsx:55
+#: assets/components/LoginForm.tsx:63
+#: assets/components/RegisterForm.tsx:39
+#: assets/components/RegisterForm.tsx:47
+#: assets/components/search/DomainSearchBar.tsx:28
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:155
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:284
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:21
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:32
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:47
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:70
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:11
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:24
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:34
+#: assets/utils/providers/forms/EppConnectorForm.tsx:80
+#: assets/utils/providers/forms/EppConnectorForm.tsx:92
+#: assets/utils/providers/forms/EppConnectorForm.tsx:104
+#: assets/utils/providers/forms/EppConnectorForm.tsx:111
+#: assets/utils/providers/forms/EppConnectorForm.tsx:127
+#: assets/utils/providers/forms/EppConnectorForm.tsx:136
+#: assets/utils/providers/forms/EppConnectorForm.tsx:209
+#: assets/utils/providers/forms/EppConnectorForm.tsx:227
+#: assets/utils/providers/forms/EppConnectorForm.tsx:239
+#: assets/utils/providers/forms/GandiConnectorForm.tsx:15
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:37
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:51
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:59
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:67
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:74
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:82
+msgid "Required"
+msgstr "必填"
+
+#: assets/components/LoginForm.tsx:61
+#: assets/components/RegisterForm.tsx:45
+#: assets/utils/providers/forms/EppConnectorForm.tsx:138
+msgid "Password"
+msgstr "密码"
+
+#: assets/components/LoginForm.tsx:70
+msgid "Submit"
+msgstr "提交"
+
+#: assets/components/LoginForm.tsx:74
+msgid "Log in with SSO"
+msgstr "单点登录"
+
+#: assets/components/RegisterForm.tsx:54
+#: assets/pages/LoginPage.tsx:50
+msgid "Register"
+msgstr "注册"
+
+#: assets/components/search/DomainLifecycleSteps.tsx:20
+#: assets/utils/functions/rdapTranslation.ts:41
+msgid "Registration"
+msgstr "注册"
+
+#: assets/components/search/DomainLifecycleSteps.tsx:24
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:145
+msgid "Active"
+msgstr "正常"
+
+#: assets/components/search/DomainLifecycleSteps.tsx:29
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:122
+msgid "Auto-Renew Grace Period"
+msgstr "自动续费宽限期"
+
+#: assets/components/search/DomainLifecycleSteps.tsx:35
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:130
+msgid "Redemption Grace Period"
+msgstr "赎回宽限期"
+
+#: assets/components/search/DomainLifecycleSteps.tsx:40
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:138
+msgid "Pending Delete"
+msgstr "待删除"
+
+#: assets/components/search/DomainResult.tsx:57
+msgid ""
+"Registry-level protection, ensuring the highest level of security by "
+"preventing unauthorized, unwanted, or accidental changes to the domain name "
+"at the registry level"
+msgstr "注册局提供最高级别的保护，防止未经授权、非预期或意外的域名变更。"
+
+#: assets/components/search/DomainResult.tsx:65
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:93
+msgid "Registry Lock"
+msgstr "注册局锁定"
+
+#: assets/components/search/DomainResult.tsx:69
+msgid ""
+"Registrar-level protection, safeguarding the domain from unauthorized, "
+"unwanted, or accidental changes through registrar controls"
+msgstr "注册商通过自身的管控措施防止未经授权、非预期或意外的域名变更。"
+
+#: assets/components/search/DomainResult.tsx:77
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:99
+msgid "Registrar Lock"
+msgstr "注册商锁定"
+
+#: assets/components/search/DomainResult.tsx:81
+msgid ""
+"DNSSEC secures DNS by adding cryptographic signatures to DNS records, "
+"ensuring authenticity and integrity of responses"
+msgstr "DNSSEC 为 DNS 记录添加数字签名，确保响应真实完整。"
+
+#: assets/components/search/DomainResult.tsx:86
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:105
+msgid "DNSSEC"
+msgstr "DNS 安全扩展（DNSSEC）"
+
+#: assets/components/search/DomainResult.tsx:92
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:249
+msgid "EPP Status Codes"
+msgstr "EPP 状态码"
+
+#: assets/components/search/DomainResult.tsx:100
+msgid "Timeline"
+msgstr "时间线"
+
+#: assets/components/search/DomainResult.tsx:110
+msgid "Entities"
+msgstr "相关实体"
+
+#: assets/components/search/DomainSearchBar.tsx:31
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:158
+msgid "This domain name does not appear to be valid"
+msgstr "域名格式无效"
+
+#: assets/components/search/EventTimeline.tsx:15
+msgid "Estimated removal"
+msgstr "预计删除时间"
+
+#: assets/components/search/EventTimeline.tsx:15
+msgid "Estimated removal (incl. renewal)"
+msgstr "预计删除时间（含续费）"
+
+#: assets/components/search/EventTimeline.tsx:15
+msgid "Estimated removal (excl. renewal)"
+msgstr "预计删除时间（不含续费）"
+
+#: assets/components/search/EventTimeline.tsx:16
+msgid ""
+"Estimated WHOIS removal date. This is the latest date this record would be "
+"deleted, according to ICANN's standard lifecycle. Note that some registries "
+"have their own lifecycles."
+msgstr "根据 ICANN 标准生命周期估算的 WHOIS 记录最晚删除日期。部分注册局采用自己的生命周期。"
+
+#: assets/components/Sider.tsx:35
+msgid "Home"
+msgstr "首页"
+
+#: assets/components/Sider.tsx:41
+msgid "Search"
+msgstr "搜索"
+
+#: assets/components/Sider.tsx:47
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:187
+msgid "Domain"
+msgstr "域名"
+
+#: assets/components/Sider.tsx:48
+msgid "Domain Finder"
+msgstr "域名查找器"
+
+#: assets/components/Sider.tsx:67
+#: assets/components/Sider.tsx:68
+msgid "Infrastructure"
+msgstr "基础设施"
+
+#: assets/components/Sider.tsx:74
+#: assets/pages/StatisticsPage.tsx:112
+#: assets/pages/infrastructure/TldPage.tsx:81
+msgid "TLD"
+msgstr "顶级域名"
+
+#: assets/components/Sider.tsx:75
+msgid "TLD list"
+msgstr "顶级域名列表"
+
+#: assets/components/Sider.tsx:82
+#: assets/components/Sider.tsx:83
+msgid "ICANN list"
+msgstr "ICANN 注册商列表"
+
+#: assets/components/Sider.tsx:91
+msgid "Tracking"
+msgstr "监控"
+
+#: assets/components/Sider.tsx:97
+msgid "My Watchlists"
+msgstr "我的监控列表"
+
+#: assets/components/Sider.tsx:104
+msgid "Tracking table"
+msgstr "域名监控表"
+
+#: assets/components/Sider.tsx:111
+msgid "My Connectors"
+msgstr "我的连接器"
+
+#: assets/components/Sider.tsx:135
+#. 
+#.         {
+#.             key: 'tools',
+#.             label: t`Tools`,
+#.             icon: <ToolOutlined/>,
+#.             children: [
+#.                 {
+#.                     key: '/tools/idn',
+#.                     icon: <FieldStringOutlined/>,
+#.                     label: t`IDN Conversion`,
+#.                     onClick: () => navigate('/')
+#.                 }
+#.             ]
+#.         },
+#.          
+msgid "Statistics"
+msgstr "统计"
+
+#: assets/components/Sider.tsx:145
+#: assets/pages/UserPage.tsx:17
+msgid "My Account"
+msgstr "我的账户"
+
+#: assets/components/Sider.tsx:150
+msgid "Log out"
+msgstr "退出登录"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:36
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:51
+#: assets/utils/functions/rdapTranslation.ts:12
+msgid "Registrar"
+msgstr "注册商"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:40
+#: assets/utils/providers/forms/EppConnectorForm.tsx:120
+msgid "Authentication"
+msgstr "身份验证"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:45
+msgid "Consent"
+msgstr "同意条款"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:53
+msgid "Choose a registrar"
+msgstr "选择注册商"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:86
+msgid "Previous"
+msgstr "上一步"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:91
+msgid "Next"
+msgstr "下一步"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:96
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:331
+msgid "Create"
+msgstr "创建"
+
+#: assets/components/tracking/connector/ConnectorForm.tsx:103
+msgid ""
+"This website is neither affiliated with nor sponsored by the registrars "
+"mentioned.\n"
+"The names and logos of these companies are used for informational purposes "
+"only and remain registered trademarks of their respective owners.\n"
+"The use of their services via this website is subject to the terms and "
+"conditions set by each registrar and is the sole responsibility of the user."
+msgstr "本站与所列注册商无关联，也未接受其赞助。\n所列公司名称和标志仅供参考，注册商标归各自所有者所有。\n通过本站使用注册商的服务须遵守其条款，用户自行承担全部责任。"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:19
+msgid ""
+"An error occurred while deleting the Connector. Make sure it is not used in "
+"any Watchlist"
+msgstr "删除连接器失败，请确认没有监控列表在使用该连接器。"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:35
+#, javascript-format
+msgid "Connector ${ connectorName }"
+msgstr "连接器 ${ connectorName }"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:40
+msgid "Delete the Connector"
+msgstr "删除连接器"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:41
+msgid "Are you sure to delete this Connector?"
+msgstr "确定删除此连接器吗？"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:43
+#: assets/components/tracking/watchlist/DeleteWatchlistButton.tsx:16
+#: assets/components/tracking/watchlist/DisableWatchlistButton.tsx:21
+msgid "Yes"
+msgstr "是"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:44
+#: assets/components/tracking/watchlist/DeleteWatchlistButton.tsx:17
+#: assets/components/tracking/watchlist/DisableWatchlistButton.tsx:22
+msgid "No"
+msgstr "否"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:49
+#, javascript-format
+msgid "Creation date: ${ createdAt }"
+msgstr "创建日期：${ createdAt }"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:50
+#, javascript-format
+msgid "Used in: ${ watchlistCount } Watchlist"
+msgstr "已有 ${ watchlistCount } 个监控列表使用"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:53
+msgid ""
+"You can stop using a connector at any time. To delete a connector, you must "
+"remove it from each linked Watchlist.\n"
+"The creation date corresponds to the date on which you consented to the "
+"creation of the connector and on which you declared in particular that you "
+"fulfilled the conditions of use of the supplier's API, waived the right of "
+"withdrawal and were of the minimum age to consent to these conditions."
+msgstr "你可以随时停用连接器。删除前，请先解除与所有监控列表的关联。\n创建日期即你同意创建连接器并声明符合服务商 API 使用条款、放弃撤回权且达到同意这些条款所需最低年龄的日期。"
+
+#: assets/components/tracking/connector/ConnectorsList.tsx:57
+msgid "The Provider’s conditions are accessible by following this hyperlink."
+msgstr "点击此链接即可查看服务商的条款。"
+
+#: assets/components/tracking/watchlist/CalendarWatchlistButton.tsx:15
+msgid "QR Code for iCalendar export"
+msgstr "iCalendar 导出二维码"
+
+#: assets/components/tracking/watchlist/CalendarWatchlistButton.tsx:20
+msgid "Export events to iCalendar format"
+msgstr "将事件导出为 iCalendar 格式"
+
+#: assets/components/tracking/watchlist/CreateWatchlistButton.tsx:33
+#: assets/components/tracking/watchlist/CreateWatchlistButton.tsx:35
+msgid "Create a Watchlist"
+msgstr "创建监控列表"
+
+#: assets/components/tracking/watchlist/DeleteWatchlistButton.tsx:13
+#: assets/components/tracking/watchlist/DeleteWatchlistButton.tsx:21
+msgid "Delete the Watchlist"
+msgstr "删除监控列表"
+
+#: assets/components/tracking/watchlist/DeleteWatchlistButton.tsx:14
+msgid "Are you sure to delete this Watchlist?"
+msgstr "确定删除此监控列表吗？"
+
+#: assets/components/tracking/watchlist/diagram/ViewDiagramWatchlistButton.tsx:39
+msgid "View the Watchlist Entity Diagram"
+msgstr "查看监控列表实体关系图"
+
+#: assets/components/tracking/watchlist/diagram/ViewDiagramWatchlistButton.tsx:45
+msgid "Watchlist Entity Diagram"
+msgstr "监控列表实体关系图"
+
+#: assets/components/tracking/watchlist/diagram/watchlistToEdges.tsx:43
+msgid "Registry"
+msgstr "注册局"
+
+#: assets/components/tracking/watchlist/diagram/watchlistToNodes.tsx:41
+#, javascript-format
+msgid ".${ tld.tld } Registry"
+msgstr ".${ tld.tld } 注册局"
+
+#: assets/components/tracking/watchlist/DisableWatchlistButton.tsx:18
+#: assets/components/tracking/watchlist/DisableWatchlistButton.tsx:26
+msgid "Disable the Watchlist"
+msgstr "停用监控列表"
+
+#: assets/components/tracking/watchlist/DisableWatchlistButton.tsx:19
+msgid "Are you sure to disable this Watchlist?"
+msgstr "确定停用此监控列表吗？"
+
+#: assets/components/tracking/watchlist/DisableWatchlistButton.tsx:29
+msgid "Enable the Watchlist"
+msgstr "启用监控列表"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:30
+msgid ""
+"At least one domain name is in redemption period and will potentially be "
+"deleted soon"
+msgstr "至少一个域名处于赎回期，可能即将被删除"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:39
+msgid ""
+"At least one domain name is pending deletion and will soon become available "
+"for registration again"
+msgstr "至少一个域名待删除，即将可重新注册"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:114
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:199
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:203
+msgid "Removed from WHOIS"
+msgstr "已从 WHOIS 删除"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:155
+msgid "Estimated number of days until WHOIS removal"
+msgstr "预计距 WHOIS 记录删除的天数"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:158
+#, javascript-format
+msgid "J ${ expiresInDays }"
+msgstr "剩余 ${ expiresInDays } 天"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:164
+msgid "Deletion is imminent"
+msgstr "即将删除"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:193
+msgid "Status"
+msgstr "状态"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:208
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:212
+msgid "Present in WHOIS"
+msgstr "WHOIS 中有记录"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:221
+msgid "Options"
+msgstr "操作"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:227
+msgid "Expiration date"
+msgstr "到期日期"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:241
+msgid "Updated at"
+msgstr "更新时间"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:270
+msgid "No tracked domain names were found, please create your first Watchlist"
+msgstr "暂无监控的域名，请创建首个监控列表"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:273
+msgid "Create now"
+msgstr "立即创建"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:283
+msgid "At least one domain name you are tracking requires special attention"
+msgstr "至少一个受监控的域名需要特别关注"
+
+#: assets/components/tracking/watchlist/TrackedDomainTable.tsx:289
+msgid "The domain names below are subject to special monitoring"
+msgstr "以下域名已纳入重点监控"
+
+#: assets/components/tracking/watchlist/UpdateWatchlistButton.tsx:31
+msgid "Edit the Watchlist"
+msgstr "编辑监控列表"
+
+#: assets/components/tracking/watchlist/UpdateWatchlistButton.tsx:46
+msgid "Update a Watchlist"
+msgstr "更新监控列表"
+
+#: assets/components/tracking/watchlist/WatchlistCard.tsx:54
+msgid "This Watchlist is not linked to a Connector."
+msgstr "此监控列表未关联连接器。"
+
+#: assets/components/tracking/watchlist/WatchlistCard.tsx:59
+#: assets/components/tracking/watchlist/WatchlistSelectionModal.tsx:86
+msgid "Watchlist"
+msgstr "监控列表"
+
+#: assets/components/tracking/watchlist/WatchlistCard.tsx:97
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:191
+msgid "Tracked events"
+msgstr "监控事件"
+
+#: assets/components/tracking/watchlist/WatchlistCard.tsx:119
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:217
+msgid "Tracked EPP status"
+msgstr "监控的 EPP 状态"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:111
+msgid "Name"
+msgstr "名称"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:123
+msgid "Watchlist Name"
+msgstr "监控列表名称"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:124
+msgid "Naming the Watchlist makes it easier to find in the list below."
+msgstr "为监控列表命名，方便在下方查找。"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:135
+msgid "At least one domain name"
+msgstr "至少添加一个域名"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:146
+msgid "Domain names"
+msgstr "域名列表"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:164
+msgid "Domain name"
+msgstr "域名"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:183
+msgid "Add a Domain name"
+msgstr "添加域名"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:193
+msgid "At least one event"
+msgstr "至少选择一个事件"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:219
+msgid "At least one EPP status"
+msgstr "至少选择一种 EPP 状态"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:243
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:258
+msgid "Connector"
+msgstr "连接器"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:253
+msgid ""
+"Please make sure the connector information is valid to purchase a domain "
+"that may be available soon."
+msgstr "请确认连接器信息有效，以便购买即将开放注册的域名。"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:275
+msgid "DSN"
+msgstr "数据源名称（DSN）"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:287
+msgid "This DSN does not appear to be valid"
+msgstr "DSN 格式无效"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:311
+msgid "Check out this link to the Symfony documentation to help you build the DSN"
+msgstr "点击查看 Symfony 文档，了解如何构建 DSN"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:321
+msgid "Add a Webhook"
+msgstr "添加 Webhook"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:331
+msgid "Update"
+msgstr "更新"
+
+#: assets/components/tracking/watchlist/WatchlistForm.tsx:334
+msgid "Reset"
+msgstr "重置"
+
+#: assets/components/tracking/watchlist/WatchlistSelectionModal.tsx:29
+#, javascript-format
+msgid "${ rest.length } more"
+msgstr "另有 ${ rest.length } 项"
+
+#: assets/components/tracking/watchlist/WatchlistSelectionModal.tsx:82
+msgid "Select one of your available Watchlists"
+msgstr "请选择一个可用的监控列表"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:45
+msgid "ID"
+msgstr "编号"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:80
+msgid ""
+"An accredited number means that ICANN's contract with the registrar is "
+"ongoing."
+msgstr "已认证表示 ICANN 与该注册商的合同仍然有效。"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:85
+msgid "A reserved number can be used by TLD registries for specific operations."
+msgstr "顶级域名注册局可将预留编号用于特定操作。"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:90
+msgid ""
+"A terminated number means that ICANN's contract with the registrar has been "
+"terminated."
+msgstr "已终止表示 ICANN 与该注册商的合同已经终止。"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:99
+msgid "This page lists ICANN-accredited registrars."
+msgstr "此页列出经 ICANN 认证的注册商。"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:102
+msgid ""
+"The list is officially published and maintained by the Internet Assigned "
+"Numbers Authority (IANA), the organization responsible for managing the "
+"Internet's unique identifiers (including numbers, IP addresses, and domain "
+"name extensions)."
+msgstr "此列表由互联网号码分配机构（IANA）正式发布和维护。该机构负责管理互联网唯一标识符，包括编号、IP 地址和域名后缀。"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:114
+#: assets/utils/functions/rdapTranslation.ts:125
+msgid "Accredited"
+msgstr "已认证"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:119
+#: assets/utils/functions/rdapTranslation.ts:126
+msgid "Reserved"
+msgstr "已预留"
+
+#: assets/pages/infrastructure/IcannRegistrarPage.tsx:124
+#: assets/utils/functions/rdapTranslation.ts:124
+msgid "Terminated"
+msgstr "已终止"
+
+#: assets/pages/infrastructure/TldPage.tsx:88
+msgid "Flag"
+msgstr "旗帜"
+
+#: assets/pages/infrastructure/TldPage.tsx:91
+msgid "Country"
+msgstr "国家或地区"
+
+#: assets/pages/infrastructure/TldPage.tsx:98
+msgid "Registry Operator"
+msgstr "注册局运营方"
+
+#: assets/pages/infrastructure/TldPage.tsx:127
+msgid ""
+"Top-level domains sponsored by specific organizations that set rules for "
+"registration and use, often related to particular interest groups or "
+"industries."
+msgstr "由特定组织赞助并制定注册和使用规则的顶级域名，通常面向特定群体或行业。"
+
+#: assets/pages/infrastructure/TldPage.tsx:132
+msgid ""
+"Generic top-level domains open to everyone, not restricted by specific "
+"criteria, representing various themes or industries."
+msgstr "面向所有人开放的通用顶级域名，没有特定注册限制，涵盖多种主题和行业。"
+
+#: assets/pages/infrastructure/TldPage.tsx:137
+msgid ""
+"Generic top-level domains associated with specific brands, allowing "
+"companies to use their own brand names as domains."
+msgstr "与特定品牌关联的通用顶级域名，允许企业以自己的品牌名称作为域名。"
+
+#: assets/pages/infrastructure/TldPage.tsx:142
+msgid ""
+"Top-level domains based on country codes, identifying websites according to "
+"their country of origin."
+msgstr "以国家或地区代码标识网站来源的顶级域名。"
+
+#: assets/pages/infrastructure/TldPage.tsx:151
+msgid "This page presents all active TLDs in the root zone database."
+msgstr "此页列出根区数据库中所有使用中的顶级域名。"
+
+#: assets/pages/infrastructure/TldPage.tsx:154
+msgid ""
+"IANA provides the list of currently active TLDs, regardless of their type, "
+"and ICANN provides the list of gTLDs.\n"
+"In most cases, the two-letter ccTLD assigned to a country is made in "
+"accordance with the ISO 3166-1 standard.\n"
+"This data is updated every month. Three HTTP requests are needed for the "
+"complete update of TLDs in Domain Watchdog (two requests to IANA and one to "
+"ICANN).\n"
+"At the same time, the list of root RDAP servers is updated."
+msgstr "IANA 提供所有使用中的顶级域名列表，ICANN 提供通用顶级域名列表。\n多数国家和地区的双字母顶级域名按 ISO 3166-1 标准分配。\n数据每月更新一次。Domain Watchdog 完整更新顶级域名需要三次 HTTP 请求，其中两次发往 IANA，一次发往 ICANN。\n根 RDAP 服务器列表也会同步更新。"
+
+#: assets/pages/infrastructure/TldPage.tsx:169
+msgid "Generic Top-Level-Domains"
+msgstr "通用顶级域名"
+
+#: assets/pages/infrastructure/TldPage.tsx:174
+msgid "Country-Code Top-Level-Domains"
+msgstr "国家和地区顶级域名"
+
+#: assets/pages/infrastructure/TldPage.tsx:179
+msgid "Brand Generic Top-Level-Domains"
+msgstr "品牌通用顶级域名"
+
+#: assets/pages/infrastructure/TldPage.tsx:184
+msgid "Sponsored Top-Level-Domains"
+msgstr "赞助顶级域名"
+
+#: assets/pages/LoginPage.tsx:36
+msgid "Create an account"
+msgstr "创建账户"
+
+#: assets/pages/NotFoundPage.tsx:10
+msgid "Sorry, the page you visited does not exist."
+msgstr "抱歉，你访问的页面不存在。"
+
+#: assets/pages/search/DomainSearchPage.tsx:37
+msgid "Found !"
+msgstr "已找到！"
+
+#: assets/pages/search/DomainSearchPage.tsx:54
+#, javascript-format
+msgid "${ ldhName } added to ${ watchlist.name }"
+msgstr "已将 ${ ldhName } 添加到 ${ watchlist.name }"
+
+#: assets/pages/search/DomainSearchPage.tsx:71
+msgid ""
+"Although the domain exists in my database, it has been deleted from the "
+"WHOIS by its registrar."
+msgstr "数据库中仍有此域名，但注册商已从 WHOIS 删除其记录。"
+
+#: assets/pages/search/DomainSearchPage.tsx:83
+msgid "Add to Watchlist"
+msgstr "添加到监控列表"
+
+#: assets/pages/search/DomainSearchPage.tsx:93
+#, javascript-format
+msgid "Add ${ domainLdhName } to a Watchlist"
+msgstr "将 ${ domainLdhName } 添加到监控列表"
+
+#: assets/pages/search/DomainSearchPage.tsx:96
+msgid "Cancel"
+msgstr "取消"
+
+#: assets/pages/search/DomainSearchPage.tsx:97
+msgid "Add"
+msgstr "添加"
+
+#: assets/pages/StatisticsPage.tsx:33
+msgid "RDAP queries"
+msgstr "RDAP 查询次数"
+
+#: assets/pages/StatisticsPage.tsx:42
+msgid "Alerts sent"
+msgstr "已发送提醒"
+
+#: assets/pages/StatisticsPage.tsx:56
+msgid "Domain names in database"
+msgstr "数据库中的域名数"
+
+#: assets/pages/StatisticsPage.tsx:67
+msgid "Tracked domain names"
+msgstr "监控中的域名数"
+
+#: assets/pages/StatisticsPage.tsx:81
+msgid "Purchased domain names"
+msgstr "已购买域名数"
+
+#: assets/pages/StatisticsPage.tsx:91
+msgid ""
+"This value is based on the status code of the HTTP response from the "
+"providers following the domain order."
+msgstr "此数值根据域名下单后服务商返回的 HTTP 响应状态码计算。"
+
+#: assets/pages/StatisticsPage.tsx:95
+msgid "Success rate"
+msgstr "成功率"
+
+#: assets/pages/TextPage.tsx:29
+#, javascript-format
+msgid "📝 Please create the /public/content/${ resource } file."
+msgstr "📝 请创建 /public/content/${ resource } 文件。"
+
+#: assets/pages/tracking/ConnectorPage.tsx:22
+msgid "Connector created !"
+msgstr "连接器已创建！"
+
+#: assets/pages/tracking/ConnectorPage.tsx:41
+msgid "Create a Connector"
+msgstr "创建连接器"
+
+#: assets/pages/tracking/WatchlistPage.tsx:42
+msgid "Watchlist created !"
+msgstr "监控列表已创建！"
+
+#: assets/pages/tracking/WatchlistPage.tsx:53
+msgid "Watchlist updated !"
+msgstr "监控列表已更新！"
+
+#: assets/pages/UserPage.tsx:19
+#: assets/utils/providers/forms/EppConnectorForm.tsx:129
+#: assets/utils/providers/forms/NamecheapConnectorForm.tsx:10
+#: assets/utils/providers/forms/NamecomConnectorForm.tsx:16
+msgid "Username"
+msgstr "用户名"
+
+#: assets/pages/UserPage.tsx:22
+msgid "Roles"
+msgstr "角色"
+
+#: assets/utils/functions/DomainToTag.tsx:14
+msgid "The domain name was updated less than a week ago."
+msgstr "该域名最近一周内更新过。"
+
+#: assets/utils/functions/rdapTranslation.ts:7
+#: assets/utils/providers/forms/EppConnectorForm.tsx:241
+msgid "Registrant"
+msgstr "注册人"
+
+#: assets/utils/functions/rdapTranslation.ts:8
+#: assets/utils/providers/forms/EppConnectorForm.tsx:251
+msgid "Technical"
+msgstr "技术联系人"
+
+#: assets/utils/functions/rdapTranslation.ts:9
+#: assets/utils/providers/forms/EppConnectorForm.tsx:246
+msgid "Administrative"
+msgstr "管理联系人"
+
+#: assets/utils/functions/rdapTranslation.ts:10
+msgid "Abuse"
+msgstr "滥用投诉联系人"
+
+#: assets/utils/functions/rdapTranslation.ts:11
+#: assets/utils/providers/forms/EppConnectorForm.tsx:256
+msgid "Billing"
+msgstr "账单联系人"
+
+#: assets/utils/functions/rdapTranslation.ts:13
+#: assets/utils/providers/forms/EppConnectorForm.tsx:266
+msgid "Reseller"
+msgstr "经销商"
+
+#: assets/utils/functions/rdapTranslation.ts:14
+msgid "Sponsor"
+msgstr "赞助方"
+
+#: assets/utils/functions/rdapTranslation.ts:15
+msgid "Proxy"
+msgstr "代理人"
+
+#: assets/utils/functions/rdapTranslation.ts:16
+msgid "Notifications"
+msgstr "通知"
+
+#: assets/utils/functions/rdapTranslation.ts:17
+msgid "Noc"
+msgstr "网络运营中心"
+
+#: assets/utils/functions/rdapTranslation.ts:24
+msgid ""
+"The entity object instance is the registrant of the registration. In some "
+"registries, this is known as a maintainer."
+msgstr "此实体是注册人，部分注册局称其为维护人。"
+
+#: assets/utils/functions/rdapTranslation.ts:25
+msgid "The entity object instance is a technical contact for the registration."
+msgstr "此实体是注册信息中的技术联系人。"
+
+#: assets/utils/functions/rdapTranslation.ts:26
+msgid ""
+"The entity object instance is an administrative contact for the "
+"registration."
+msgstr "此实体是注册信息中的管理联系人。"
+
+#: assets/utils/functions/rdapTranslation.ts:27
+msgid ""
+"The entity object instance handles network abuse issues on behalf of the "
+"registrant of the registration."
+msgstr "此实体代表注册人处理网络滥用问题。"
+
+#: assets/utils/functions/rdapTranslation.ts:28
+msgid ""
+"The entity object instance handles payment and billing issues on behalf of "
+"the registrant of the registration."
+msgstr "此实体代表注册人处理付款和账单问题。"
+
+#: assets/utils/functions/rdapTranslation.ts:29
+msgid ""
+"The entity object instance represents the authority responsible for the "
+"registration in the registry."
+msgstr "此实体代表注册局中负责该项注册的机构。"
+
+#: assets/utils/functions/rdapTranslation.ts:30
+msgid ""
+"The entity object instance represents a third party through which the "
+"registration was conducted (i.e., not the registry or registrar)."
+msgstr "此实体代表代办注册的第三方，不包括注册局和注册商。"
+
+#: assets/utils/functions/rdapTranslation.ts:31
+msgid ""
+"The entity object instance represents a domain policy sponsor, such as an "
+"ICANN-approved sponsor."
+msgstr "此实体代表域名政策赞助方，例如 ICANN 批准的赞助方。"
+
+#: assets/utils/functions/rdapTranslation.ts:32
+msgid ""
+"The entity object instance represents a proxy for another entity object, "
+"such as a registrant."
+msgstr "此实体代表其他实体（如注册人）的代理人。"
+
+#: assets/utils/functions/rdapTranslation.ts:33
+msgid ""
+"An entity object instance designated to receive notifications about "
+"association object instances."
+msgstr "此实体负责接收关联对象的通知。"
+
+#: assets/utils/functions/rdapTranslation.ts:34
+msgid ""
+"The entity object instance handles communications related to a network "
+"operations center (NOC)."
+msgstr "此实体负责网络运营中心（NOC）相关的通信。"
+
+#: assets/utils/functions/rdapTranslation.ts:42
+msgid "Reregistration"
+msgstr "重新注册"
+
+#: assets/utils/functions/rdapTranslation.ts:43
+msgid "Changed"
+msgstr "变更"
+
+#: assets/utils/functions/rdapTranslation.ts:44
+msgid "Expiration"
+msgstr "到期"
+
+#: assets/utils/functions/rdapTranslation.ts:45
+msgid "Deletion"
+msgstr "删除"
+
+#: assets/utils/functions/rdapTranslation.ts:46
+msgid "Reinstantiation"
+msgstr "恢复注册"
+
+#: assets/utils/functions/rdapTranslation.ts:47
+msgid "Transfer"
+msgstr "转移"
+
+#: assets/utils/functions/rdapTranslation.ts:48
+msgid "Locked"
+msgstr "已锁定"
+
+#: assets/utils/functions/rdapTranslation.ts:49
+msgid "Unlocked"
+msgstr "已解锁"
+
+#: assets/utils/functions/rdapTranslation.ts:50
+msgid "Registrar expiration"
+msgstr "注册商记录的到期时间"
+
+#: assets/utils/functions/rdapTranslation.ts:51
+msgid "ENUM validation expiration"
+msgstr "ENUM 验证到期"
+
+#: assets/utils/functions/rdapTranslation.ts:58
+msgid "The object instance was initially registered."
+msgstr "此对象首次注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:59
+msgid "The object instance was registered subsequently to initial registration."
+msgstr "此对象在首次注册后再次注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:60
+msgid ""
+"An action noting when the information in the object instance was last "
+"changed."
+msgstr "此对象信息的最后修改时间。"
+
+#: assets/utils/functions/rdapTranslation.ts:61
+msgid ""
+"The object instance has been removed or will be removed at a predetermined "
+"date and time from the registry."
+msgstr "此对象已在或将在预定时间从注册局删除。"
+
+#: assets/utils/functions/rdapTranslation.ts:62
+msgid ""
+"The object instance was removed from the registry at a point in time that "
+"was not predetermined."
+msgstr "此对象已在非预定时间从注册局删除。"
+
+#: assets/utils/functions/rdapTranslation.ts:63
+msgid ""
+"The object instance was reregistered after having been removed from the "
+"registry."
+msgstr "此对象从注册局删除后已重新注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:64
+msgid "The object instance was transferred from one registrar to another."
+msgstr "此对象已从一家注册商转移至另一家。"
+
+#: assets/utils/functions/rdapTranslation.ts:65
+msgid "The object instance was locked."
+msgstr "此对象已锁定。"
+
+#: assets/utils/functions/rdapTranslation.ts:66
+msgid "The object instance was unlocked."
+msgstr "此对象已解锁。"
+
+#: assets/utils/functions/rdapTranslation.ts:67
+msgid "An action noting the expiration date of the object in the registrar system."
+msgstr "此对象在注册商系统中的到期日期。"
+
+#: assets/utils/functions/rdapTranslation.ts:68
+msgid ""
+"Association of phone number represented by this ENUM domain to registrant "
+"has expired or will expire at a predetermined date and time."
+msgstr "此 ENUM 域名代表的电话号码与注册人之间的关联已在或将在预定时间到期。"
+
+#: assets/utils/functions/rdapTranslation.ts:72
+#: assets/utils/functions/rdapTranslation.ts:81
+msgid ""
+"This is the standard status for a domain, meaning it has no pending "
+"operations or prohibitions."
+msgstr "域名处于正常状态，没有待处理的操作或限制。"
+
+#: assets/utils/functions/rdapTranslation.ts:73
+msgid ""
+"This status code indicates that delegation information (name servers) has "
+"not been associated with your domain. Your domain is not activated in the "
+"DNS and will not resolve."
+msgstr "域名尚未关联名称服务器，未在 DNS 中启用，无法解析。"
+
+#: assets/utils/functions/rdapTranslation.ts:74
+msgid ""
+"This status code indicates that a request to create your domain has been "
+"received and is being processed."
+msgstr "域名创建请求已收到，正在处理。"
+
+#: assets/utils/functions/rdapTranslation.ts:75
+msgid ""
+"This status code indicates that a request to renew your domain has been "
+"received and is being processed."
+msgstr "域名续费请求已收到，正在处理。"
+
+#: assets/utils/functions/rdapTranslation.ts:76
+msgid ""
+"This status code indicates that a request to transfer your domain to a new "
+"registrar has been received and is being processed."
+msgstr "转入新注册商的请求已收到，正在处理。"
+
+#: assets/utils/functions/rdapTranslation.ts:77
+msgid ""
+"This status code indicates that a request to update your domain has been "
+"received and is being processed."
+msgstr "域名更新请求已收到，正在处理。"
+
+#: assets/utils/functions/rdapTranslation.ts:78
+msgid ""
+"This status code may be mixed with redemptionPeriod or pendingRestore. In "
+"such case, depending on the status (i.e. redemptionPeriod or "
+"pendingRestore) set in the domain name, the corresponding description "
+"presented above applies. If this status is not combined with the "
+"redemptionPeriod or pendingRestore status, the pendingDelete status code "
+"indicates that your domain has been in redemptionPeriod status for 30 days "
+"and you have not restored it within that 30-day period. Your domain will "
+"remain in this status for several days, after which time your domain will "
+"be purged and dropped from the registry database. Once deletion occurs, the "
+"domain is available for re-registration in accordance with the registry's "
+"policies."
+msgstr "若此状态与 redemptionPeriod 或 pendingRestore 同时出现，请参阅相应状态的说明。若仅显示 pendingDelete，表示域名在 30 天赎回期内未恢复。数天后注册局将从数据库中彻底删除域名，届时可按注册局政策重新注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:79
+msgid ""
+"This grace period is provided after the initial registration of a domain "
+"name. If the registrar deletes the domain name during this period, the "
+"registry may provide credit to the registrar for the cost of the "
+"registration."
+msgstr "域名首次注册后的宽限期。若注册商在此期间删除域名，注册局可能会退还注册费。"
+
+#: assets/utils/functions/rdapTranslation.ts:80
+msgid ""
+"This grace period is provided after a domain name registration period "
+"expires and is extended (renewed) automatically by the registry. If the "
+"registrar deletes the domain name during this period, the registry provides "
+"a credit to the registrar for the cost of the renewal."
+msgstr "域名到期后由注册局自动续费的宽限期。若注册商在此期间删除域名，注册局将退还续费费用。"
+
+#: assets/utils/functions/rdapTranslation.ts:82
+msgid ""
+"This status code tells your domain's registry to reject requests to delete "
+"the domain."
+msgstr "注册局将拒绝删除域名的请求。"
+
+#: assets/utils/functions/rdapTranslation.ts:83
+msgid ""
+"This status code tells your domain's registry to not activate your domain "
+"in the DNS and as a consequence, it will not resolve. It is an uncommon "
+"status that is usually enacted during legal disputes, non-payment, or when "
+"your domain is subject to deletion."
+msgstr "注册局暂停启用此域名的 DNS 解析。此状态较少见，通常涉及法律纠纷、欠费或域名即将删除。"
+
+#: assets/utils/functions/rdapTranslation.ts:84
+msgid ""
+"This status code tells your domain's registry to reject requests to renew "
+"your domain. It is an uncommon status that is usually enacted during legal "
+"disputes or when your domain is subject to deletion."
+msgstr "注册局将拒绝续费请求。此状态较少见，通常涉及法律纠纷或域名即将删除。"
+
+#: assets/utils/functions/rdapTranslation.ts:85
+msgid ""
+"This status code tells your domain's registry to reject requests to "
+"transfer the domain from your current registrar to another."
+msgstr "注册局将拒绝将域名转至其他注册商的请求。"
+
+#: assets/utils/functions/rdapTranslation.ts:86
+msgid ""
+"This status code tells your domain's registry to reject requests to update "
+"the domain."
+msgstr "注册局将拒绝更新域名的请求。"
+
+#: assets/utils/functions/rdapTranslation.ts:87
+msgid ""
+"This status code indicates that your registrar has asked the registry to "
+"restore your domain that was in redemptionPeriod status. Your registry will "
+"hold the domain in this status while waiting for your registrar to provide "
+"required restoration documentation. If your registrar fails to provide "
+"documentation to the registry operator within a set time period to confirm "
+"the restoration request, the domain will revert to redemptionPeriod status."
+msgstr "注册商已申请恢复赎回期内的域名。注册局正在等待恢复所需的证明材料。若注册商未在规定时间内提交材料确认申请，域名将回到赎回期。"
+
+#: assets/utils/functions/rdapTranslation.ts:88
+msgid ""
+"This status code indicates that your registrar has asked the registry to "
+"delete your domain. Your domain will be held in this status for 30 days. "
+"After five calendar days following the end of the redemptionPeriod, your "
+"domain is purged from the registry database and becomes available for "
+"registration."
+msgstr "注册商已申请删除域名。此状态持续 30 天。赎回期结束 5 个自然日后，注册局会彻底删除域名记录，届时可重新注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:89
+msgid ""
+"This grace period is provided after a domain name registration period is "
+"explicitly extended (renewed) by the registrar. If the registrar deletes "
+"the domain name during this period, the registry provides a credit to the "
+"registrar for the cost of the renewal."
+msgstr "注册商主动续费后的宽限期。若注册商在此期间删除域名，注册局将退还续费费用。"
+
+#: assets/utils/functions/rdapTranslation.ts:90
+msgid ""
+"This status code prevents your domain from being deleted. It is an uncommon "
+"status that is usually enacted during legal disputes, at your request, or "
+"when a redemptionPeriod status is in place."
+msgstr "域名禁止删除。此状态较少见，通常由法律纠纷、用户申请或进入赎回期引起。"
+
+#: assets/utils/functions/rdapTranslation.ts:91
+msgid ""
+"This status code indicates your domain's Registry Operator will not allow "
+"your registrar to renew your domain. It is an uncommon status that is "
+"usually enacted during legal disputes or when your domain is subject to "
+"deletion."
+msgstr "注册局不允许注册商为此域名续费。此状态较少见，通常涉及法律纠纷或域名即将删除。"
+
+#: assets/utils/functions/rdapTranslation.ts:92
+msgid ""
+"This status code prevents your domain from being transferred from your "
+"current registrar to another. It is an uncommon status that is usually "
+"enacted during legal or other disputes, at your request, or when a "
+"redemptionPeriod status is in place."
+msgstr "域名禁止转至其他注册商。此状态较少见，通常由法律或其他纠纷、用户申请或进入赎回期引起。"
+
+#: assets/utils/functions/rdapTranslation.ts:93
+msgid ""
+"This status code locks your domain preventing it from being updated. It is "
+"an uncommon status that is usually enacted during legal disputes, at your "
+"request, or when a redemptionPeriod status is in place."
+msgstr "域名已锁定，禁止更新。此状态较少见，通常由法律纠纷、用户申请或进入赎回期引起。"
+
+#: assets/utils/functions/rdapTranslation.ts:94
+msgid ""
+"This status code is set by your domain's Registry Operator. Your domain is "
+"not activated in the DNS."
+msgstr "注册局设置了此状态，域名未在 DNS 中启用。"
+
+#: assets/utils/functions/rdapTranslation.ts:95
+msgid ""
+"This grace period is provided after the successful transfer of a domain "
+"name from one registrar to another. If the new registrar deletes the domain "
+"name during this period, the registry provides a credit to the registrar "
+"for the cost of the transfer."
+msgstr "域名成功转移至新注册商后的宽限期。若新注册商在此期间删除域名，注册局将退还转移费用。"
+
+#: assets/utils/functions/rdapTranslation.ts:104
+msgid ""
+"Signifies that the data of the object instance has been found to be "
+"accurate."
+msgstr "此对象的数据经核实准确无误。"
+
+#: assets/utils/functions/rdapTranslation.ts:105
+msgid "Renewal or reregistration of the object instance is forbidden."
+msgstr "此对象禁止续费或重新注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:106
+msgid "Updates to the object instance are forbidden."
+msgstr "此对象禁止更新。"
+
+#: assets/utils/functions/rdapTranslation.ts:107
+msgid "Transfers of the registration from one registrar to another are forbidden."
+msgstr "禁止转至其他注册商。"
+
+#: assets/utils/functions/rdapTranslation.ts:108
+msgid "Deletion of the registration of the object instance is forbidden."
+msgstr "禁止删除此注册记录。"
+
+#: assets/utils/functions/rdapTranslation.ts:109
+msgid "The registration of the object instance has been performed by a third party."
+msgstr "此对象由第三方代为注册。"
+
+#: assets/utils/functions/rdapTranslation.ts:110
+msgid ""
+"The information of the object instance is not designated for public "
+"consumption."
+msgstr "此对象的信息不对外公开。"
+
+#: assets/utils/functions/rdapTranslation.ts:111
+msgid ""
+"Some of the information of the object instance has not been made available "
+"and has been removed."
+msgstr "此对象的部分信息未公开，已移除。"
+
+#: assets/utils/functions/rdapTranslation.ts:112
+msgid ""
+"Some of the information of the object instance has been altered for the "
+"purposes of not readily revealing the actual information of the object "
+"instance."
+msgstr "此对象的部分信息已作脱敏处理。"
+
+#: assets/utils/functions/rdapTranslation.ts:113
+msgid ""
+"The object instance is associated with other object instances in the "
+"registry."
+msgstr "此对象与注册局中的其他对象有关联。"
+
+#: assets/utils/functions/rdapTranslation.ts:114
+msgid ""
+"Changes to the object instance cannot be made, including the association of "
+"other object instances."
+msgstr "此对象禁止更改，包括与其他对象建立关联。"
+
+#: assets/utils/functions/rdapTranslation.ts:118
+msgid ""
+"The object instance has been allocated administratively (i.e., not for use "
+"by the recipient in their own right in operational networks)."
+msgstr "此对象用于管理性分配，接收者不得自行用于实际运行的网络。"
+
+#: assets/utils/functions/rdapTranslation.ts:119
+msgid ""
+"The object instance has been allocated to an IANA special-purpose address "
+"registry."
+msgstr "此对象已分配给 IANA 特殊用途地址注册表。"
+
+#: assets/utils/functions/showErrorAPI.tsx:18
+#, javascript-format
+msgid "Please retry after ${ duration } seconds"
+msgstr "请在 ${ duration } 秒后重试"
+
+#: assets/utils/functions/showErrorAPI.tsx:22
+#: assets/utils/functions/showErrorAPI.tsx:25
+msgid "An error occurred"
+msgstr "发生错误"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:10
+#: assets/utils/providers/forms/NamecomConnectorForm.tsx:11
+msgid ""
+"This provider does not provide a list of supported TLD. Please double check "
+"if the domain you want to register is supported."
+msgstr "此服务商未提供支持的顶级域名列表，请确认其支持你要注册的域名。"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:16
+msgid "AutoDNS Username"
+msgstr "AutoDNS 用户名"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:19
+msgid ""
+"Because of some limitations in API of AutoDNS, we suggest to create an "
+"dedicated user for API with limited rights"
+msgstr "由于 AutoDNS API 存在限制，建议创建权限有限的 API 专用用户。"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:26
+msgid "AutoDNS Password"
+msgstr "AutoDNS 密码"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:30
+msgid ""
+"Attention: AutoDNS do not support 2-Factor Authentication on API Users for "
+"automated systems"
+msgstr "注意：AutoDNS 不支持为自动化系统的 API 用户启用双重身份验证。"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:38
+msgid "Owner nic-handle"
+msgstr "所有者 NIC 标识"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:42
+msgid "The nic-handle of the domain name owner"
+msgstr "域名所有者的 NIC 标识"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:44
+msgid "You can get it from this page"
+msgstr "可从此页面获取"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:54
+msgid "Context Value"
+msgstr "上下文值"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:58
+msgid "If you not sure, use the default value 4"
+msgstr "如不确定，请使用默认值 4"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:67
+msgid "Owner confirmation"
+msgstr "所有者确认"
+
+#: assets/utils/providers/forms/AutoDnsConnectorForm.tsx:74
+msgid "Owner confirms his consent of domain order jobs"
+msgstr "所有者确认同意执行域名订购任务"
+
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:9
+msgid "API Terms of Service"
+msgstr "API 服务条款"
+
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:16
+msgid ""
+"I have read and accepted the conditions of use of the Provider API, "
+"accessible from this hyperlink"
+msgstr "我已阅读并接受此链接中的服务商 API 使用条款"
+
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:22
+msgid "Legal age"
+msgstr "法定年龄"
+
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:27
+msgid "I am of the minimum age required to consent to these conditions"
+msgstr "我已达到同意这些条款所需的最低年龄"
+
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:32
+msgid "Withdrawal period"
+msgstr "撤回期"
+
+#: assets/utils/providers/forms/DefaultConnectorFormItems.tsx:37
+msgid ""
+"I waive my right of withdrawal regarding the purchase of domain names via "
+"the Provider's API"
+msgstr "我放弃通过服务商 API 购买域名时享有的撤回权"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:61
+msgid ""
+"This connector is experimental and its implementation has not been fully "
+"tested. Please submit an issue for any issues related to it."
+msgstr "此连接器为实验性功能，尚未经过充分测试。如遇问题，请提交反馈。"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:66
+msgid "The EPP connector is a special type of connector. Be careful."
+msgstr "EPP 连接器属于特殊类型，请谨慎使用。"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:71
+msgid "Server configuration"
+msgstr "服务器配置"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:72
+msgid "Protocol"
+msgstr "协议"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:76
+msgid "Version"
+msgstr "版本"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:88
+msgid "Language"
+msgstr "语言"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:101
+msgid "Server"
+msgstr "服务器"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:121
+msgid "Credentials"
+msgstr "凭据"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:144
+msgid "TLS client certificate"
+msgstr "TLS 客户端证书"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:162
+msgid "Private key passphrase (optional)"
+msgstr "私钥口令（可选）"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:169
+msgid "TLS configuration"
+msgstr "TLS 配置"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:174
+msgid "Verify peer"
+msgstr "验证对端证书"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:183
+msgid "Verify peer name"
+msgstr "验证对端名称"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:192
+msgid "Allow self-signed certificates"
+msgstr "允许自签名证书"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:202
+msgid "Domain configuration"
+msgstr "域名配置"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:204
+msgid "Registration period"
+msgstr "注册期限"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:217
+msgid "Year"
+msgstr "年"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:218
+msgid "Month"
+msgstr "月"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:225
+msgid "Auth-Info Code"
+msgstr "授权码（Auth-Info）"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:233
+msgid "NIC Handle"
+msgstr "NIC 标识"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:261
+msgid "Onsite"
+msgstr "现场"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:273
+msgid "Protocol configuration"
+msgstr "协议配置"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:274
+msgid "Services"
+msgstr "服务"
+
+#: assets/utils/providers/forms/EppConnectorForm.tsx:280
+msgid "Extensions"
+msgstr "扩展"
+
+#: assets/utils/providers/forms/GandiConnectorForm.tsx:10
+msgid "Personal Access Token (PAT)"
+msgstr "个人访问令牌（PAT）"
+
+#: assets/utils/providers/forms/GandiConnectorForm.tsx:13
+msgid ""
+"Retrieve a Personal Access Token from your customer account on the "
+"Provider's website"
+msgstr "请登录服务商网站，从客户账户中获取个人访问令牌。"
+
+#: assets/utils/providers/forms/GandiConnectorForm.tsx:20
+msgid "Organization sharing ID"
+msgstr "组织共享 ID"
+
+#: assets/utils/providers/forms/GandiConnectorForm.tsx:24
+msgid "It indicates the organization that will pay for the ordered product"
+msgstr "指定为所订购产品付款的组织"
+
+#: assets/utils/providers/forms/NamecheapConnectorForm.tsx:13
+msgid ""
+"Retrieve an API key and whitelist this instance's IP address on Namecheap's "
+"website"
+msgstr "请在 Namecheap 网站上获取 API 密钥，并将本实例的 IP 地址添加到允许列表。"
+
+#: assets/utils/providers/forms/NamecheapConnectorForm.tsx:19
+#: assets/utils/providers/forms/NamecomConnectorForm.tsx:25
+msgid "API key"
+msgstr "API 密钥"
+
+#: assets/utils/providers/forms/NamecomConnectorForm.tsx:19
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:42
+msgid ""
+"Retrieve a set of tokens from your customer account on the Provider's "
+"website"
+msgstr "请登录服务商网站，从客户账户中获取一组令牌。"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:15
+msgid "European Region"
+msgstr "欧洲地区"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:16
+msgid "United States Region"
+msgstr "美国地区"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:17
+msgid "Canada Region"
+msgstr "加拿大地区"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:22
+msgid "Europe"
+msgstr "欧洲"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:25
+msgid "The domain is free and at the standard price"
+msgstr "域名可注册，按标准价格计费"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:28
+msgid ""
+"The domain is free but can be premium. Its price varies from one domain to "
+"another"
+msgstr "域名可注册，可能属于溢价域名，价格因域名而异"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:35
+msgid "Application key"
+msgstr "应用密钥（Application Key）"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:49
+msgid "Application secret"
+msgstr "应用密文（Application Secret）"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:57
+msgid "Consumer key"
+msgstr "用户密钥（Consumer Key）"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:65
+msgid "OVH Endpoint"
+msgstr "OVH 接口地址"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:72
+msgid "OVH subsidiary"
+msgstr "OVH 分公司"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:80
+msgid "OVH pricing mode"
+msgstr "OVH 定价模式"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:85
+msgid "Confirm pricing mode"
+msgstr "确认定价模式"
+
+#: assets/utils/providers/forms/OvhCloudConnectorForm.tsx:86
+msgid ""
+"Are you sure about this setting? This may result in additional charges from "
+"the API Provider"
+msgstr "确定使用此设置吗？API 服务商可能会收取额外费用。"

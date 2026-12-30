@@ -1,7 +1,7 @@
 import {Tag, Tooltip} from 'antd'
 import {eppStatusCodeToColor} from './eppStatusCodeToColor'
 import React from 'react'
-import {rdapStatusCodeDetailTranslation} from './rdapTranslation'
+import {rdapStatusCodeDetailTranslation, rdapStatusLabel} from './rdapTranslation'
 
 export function statusToTag(s: string) {
     const rdapStatusCodeDetailTranslated = rdapStatusCodeDetailTranslation()
@@ -12,7 +12,7 @@ export function statusToTag(s: string) {
             title={rdapStatusCodeDetailTranslated[s as keyof typeof rdapStatusCodeDetailTranslated] || undefined}
             key={s}
         >
-            <Tag color={eppStatusCodeToColor(s)}>{s}</Tag>
+            <Tag color={eppStatusCodeToColor(s)}>{rdapStatusLabel(s)}</Tag>
         </Tooltip>
     )
 }

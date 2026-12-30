@@ -1,0 +1,9 @@
+services:
+    domainwatchdog:
+        image: watchdog-local:cn
+        build:
+            context: ${WATCHDOG_SOURCE:-.}
+            target: frankenphp_prod
+    php-worker:
+        image: watchdog-local:cn
+        pull_policy: never

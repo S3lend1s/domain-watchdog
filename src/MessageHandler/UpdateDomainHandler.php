@@ -3,7 +3,6 @@
 namespace App\MessageHandler;
 
 use App\Entity\Domain;
-use App\Entity\RdapServer;
 use App\Entity\Watchlist;
 use App\Exception\DomainNotFoundException;
 use App\Exception\MalformedDomainException;
@@ -17,6 +16,7 @@ use App\Notifier\DomainDeletedNotification;
 use App\Repository\DomainRepository;
 use App\Repository\WatchlistRepository;
 use App\Service\ChatNotificationService;
+use App\Service\DomainSnapshot;
 use App\Service\RDAPService;
 use Doctrine\ORM\OptimisticLockException;
 use Psr\Log\LoggerInterface;
@@ -44,6 +44,7 @@ final readonly class UpdateDomainHandler
 
     public function __construct(
         private RDAPService $RDAPService,
+        private DomainSnapshot $snapshot,
         private ChatNotificationService $chatNotificationService,
         private MailerInterface $mailer,
         string $mailerSenderEmail,
@@ -83,6 +84,11 @@ final readonly class UpdateDomainHandler
             return;
         }
 
+        $watchlist = null === $message->watchlistToken ? null : $this->watchlistRepository->findOneBy(['token' => $message->watchlistToken]);
+        if (null !== $message->watchlistToken && !$watchlist?->isEnabled()) {
+            return;
+        }
+
         if (null === $domain) {
             $lock = $this->createDomainLock($message->ldhName);
 
@@ -95,7 +101,7 @@ final readonly class UpdateDomainHandler
             }
 
             try {
-                $this->RDAPService->registerDomain($message->ldhName);
+                $this->RDAPService->registerDomain($message->ldhName, $watchlist?->getQueryProvider() ?? 'auto');
             } catch (TldNotSupportedException|MalformedDomainException $exception) {
                 throw new UnrecoverableMessageHandlingException($exception->getMessage(), 0, $exception);
             } catch (UnknownRdapServerException|DomainNotFoundException) {
@@ -106,18 +112,6 @@ final readonly class UpdateDomainHandler
 
             return;
         }
-
-        /** @var ?RdapServer $rdapServer */
-        $rdapServer = $domain->getTld()->getRdapServers()->first();
-        if (null === $rdapServer) {
-            $this->logger->warning('No RDAP server for this domain name', [
-                'ldhName' => $domain->getLdhName(),
-            ]);
-
-            return;
-        }
-
-        $watchlist = $this->watchlistRepository->findOneBy(['token' => $message->watchlistToken]);
 
         if (null === $watchlist) {
             /** @var Watchlist $wl */
@@ -152,15 +146,17 @@ final readonly class UpdateDomainHandler
         }
 
         try {
+            $before = $this->snapshot->capture($domain);
             /*
              * Domain name update
              * We send messages that correspond to the sending of notifications that will not be processed here.
              */
-            $this->RDAPService->registerDomain($message->ldhName);
+            $this->RDAPService->registerDomain($message->ldhName, $watchlist?->getQueryProvider() ?? 'auto');
 
+            $changes = $this->snapshot->changes($before, $domain);
             /** @var Watchlist $wl */
             foreach ($domain->getWatchlists()->getIterator() as $wl) {
-                $this->bus->dispatch(new DetectDomainChange($wl->getToken(), $domain->getLdhName(), $updatedAt));
+                $this->bus->dispatch(new DetectDomainChange($wl->getToken(), $domain->getLdhName(), $updatedAt, $changes));
             }
         } catch (DomainNotFoundException) {
             $newDomain = $this->domainRepository->findOneBy(['ldhName' => $domain->getLdhName()]);
@@ -172,11 +168,19 @@ final readonly class UpdateDomainHandler
                 ]);
 
                 $notification = new DomainDeletedNotification($this->sender, $domain);
-                $this->mailer->send($notification->asEmailMessage(new Recipient($watchlist->getUser()->getEmail()))->getMessage());
-                $this->chatNotificationService->sendChatNotification($watchlist, $notification);
+                foreach ($domain->getWatchlists() as $subscriber) {
+                    if (!$subscriber->isEnabled()) {
+                        continue;
+                    }
+                    $addresses = $subscriber->getNotificationAddresses() ?: [$subscriber->getUser()->getEmail()];
+                    foreach ($addresses as $address) {
+                        $this->mailer->send($notification->asEmailMessage(new Recipient($address))->getMessage());
+                    }
+                    $this->chatNotificationService->sendChatNotification($subscriber, $notification);
+                }
             }
 
-            if ($watchlist->getConnector()) {
+            if ($watchlist->getConnector() && !$watchlist->getConnector()->getProvider()->isCloud() && empty($message->availabilityAlreadyChecked)) {
                 /*
                  * If the domain name no longer appears in the WHOIS AND a connector is associated with this Watchlist,
                  * this connector is used to purchase the domain name.

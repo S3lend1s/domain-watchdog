@@ -3,12 +3,13 @@ import {DisconnectOutlined, LinkOutlined} from '@ant-design/icons'
 import {t} from 'ttag'
 import {ViewDiagramWatchlistButton} from './diagram/ViewDiagramWatchlistButton'
 import {UpdateWatchlistButton} from './UpdateWatchlistButton'
+import {notificationEmails} from './notificationEmails'
 import {DeleteWatchlistButton} from './DeleteWatchlistButton'
 import React from 'react'
 import type {Connector} from '../../../utils/api/connectors'
 import {CalendarWatchlistButton} from './CalendarWatchlistButton'
 import {
-    rdapDomainStatusCodeDetailTranslation,
+    rdapDomainStatusCodeDetailTranslation, rdapStatusLabel,
     rdapEventDetailTranslation,
     rdapEventNameTranslation
 } from '../../../utils/functions/rdapTranslation'
@@ -55,7 +56,7 @@ export function WatchlistCard({watchlist, onUpdateWatchlist, connectors, onChang
                                 <Tag icon={<DisconnectOutlined/>} color='default'/>
                             </Tooltip>
                     }
-                    <Tooltip title={new Date(watchlist.createdAt).toLocaleString()}>
+                    <Tooltip title={new Date(watchlist.createdAt).toLocaleString('zh-CN')}>
                         {t`Watchlist` + (watchlist.name ? ` (${watchlist.name})` : '')}
                     </Tooltip>
                 </>}
@@ -79,6 +80,16 @@ export function WatchlistCard({watchlist, onUpdateWatchlist, connectors, onChang
                 }
             >
                 <Card.Meta description={watchlist.token} style={{marginBottom: '1em'}}/>
+                <Space wrap size='large' style={{marginBottom: '1em', overflowWrap: 'anywhere'}}>
+                    <span style={{overflowWrap: 'anywhere'}}>{t`收件邮箱`} {notificationEmails(watchlist.notificationEmail).join(', ') || t`默认邮箱`}</span>
+                    <span>{t`查询提供商`} {watchlist.queryProvider && watchlist.queryProvider !== 'auto'
+                        ? watchlist.queryProvider.toUpperCase() : t`自动`}</span>
+                    {watchlist.connector && ['aliyun', 'tencent'].includes(watchlist.connector.provider) && (
+                        <Tag color={watchlist.cloudAutoBuy ? 'orange' : 'blue'}>
+                            {watchlist.connector.provider === 'aliyun' ? '阿里云' : '腾讯云'} · {watchlist.cloudAutoBuy ? '自动购买已开启' : '仅查询'}
+                        </Tag>
+                    )}
+                </Space>
                 <Row gutter={16}>
                     <Col span={16}>
                         {watchlist.domains.map(d => (
@@ -125,7 +136,7 @@ export function WatchlistCard({watchlist, onUpdateWatchlist, connectors, onChang
                                         title={rdapDomainStatusCodeDetailTranslated[t as keyof typeof rdapDomainStatusCodeDetailTranslated]}
                                     >
                                         <Tag color={eppStatusCodeToColor(t)} style={{marginBottom: 4}}>
-                                            {t}
+                                            {rdapStatusLabel(t)}
                                         </Tag>
                                     </Tooltip>
                                 ))}

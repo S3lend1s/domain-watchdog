@@ -68,6 +68,9 @@ final readonly class OrderDomainHandler
         /** @var Domain $domain */
         $domain = $this->domainRepository->findOneBy(['ldhName' => $message->ldhName]);
 
+        if (!$watchlist?->isEnabled() || $watchlist->getConnector()?->getProvider()?->isCloud()) {
+            return;
+        }
         $connector = $watchlist->getConnector();
 
         /*

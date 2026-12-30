@@ -1,0 +1,9 @@
+FROM watchdog-local:previous
+WORKDIR /app
+COPY src/ src/
+COPY config/ config/
+COPY migrations/ migrations/
+COPY templates/ templates/
+COPY translations/ translations/
+COPY public/build/ public/build/
+RUN composer dump-autoload --no-scripts --no-dev --classmap-authoritative && php bin/console cache:clear --env=prod

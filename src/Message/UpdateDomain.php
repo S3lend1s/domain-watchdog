@@ -8,6 +8,7 @@ final class UpdateDomain
         public string $ldhName,
         public ?string $watchlistToken,
         public bool $onlyNew,
+        public bool $availabilityAlreadyChecked = false,
     ) {
     }
 }

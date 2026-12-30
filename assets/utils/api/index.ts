@@ -77,17 +77,23 @@ export interface User {
     roles: string[]
 }
 
-export interface WatchlistRequest {
+export interface WatchlistRequest extends WatchlistSettings {
     name?: string
     domains: string[]
     trackedEvents?: string[]
     trackedEppStatus?: string[]
+    cloudAutoBuy?: boolean
     connector?: string
     dsn?: string[]
     enabled?: boolean
 }
 
-export interface Watchlist {
+interface WatchlistSettings {
+    notificationEmail?: string | null
+    queryProvider?: 'auto' | 'rdap' | 'cnnic'
+}
+
+export interface Watchlist extends WatchlistSettings {
     '@id': string
     name?: string
     token: string
@@ -95,6 +101,7 @@ export interface Watchlist {
     trackedEvents?: string[]
     trackedEppStatus?: string[]
     dsn?: string[]
+    cloudAutoBuy?: boolean
     connector?: {
         id: string
         provider: string

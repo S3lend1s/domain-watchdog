@@ -195,6 +195,10 @@ class Watchlist
     #[Groups(['watchlist:list', 'watchlist:item', 'watchlist:create', 'watchlist:update'])]
     private ?Connector $connector = null;
 
+    #[ORM\Column(options: ['default' => false])]
+    #[Groups(['watchlist:list', 'watchlist:item', 'watchlist:create', 'watchlist:update'])]
+    private bool $cloudAutoBuy = false;
+
     #[ORM\Column(length: 255, nullable: true)]
     #[Groups(['watchlist:list', 'watchlist:item', 'watchlist:create', 'watchlist:update'])]
     private ?string $name = null;
@@ -202,6 +206,15 @@ class Watchlist
     #[ORM\Column]
     #[Groups(['watchlist:list', 'watchlist:item'])]
     private ?\DateTimeImmutable $createdAt = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['watchlist:list', 'watchlist:item', 'watchlist:create', 'watchlist:update'])]
+    private ?string $notificationEmail = null;
+
+    #[ORM\Column(length: 16, options: ['default' => 'auto'])]
+    #[Groups(['watchlist:list', 'watchlist:item', 'watchlist:create', 'watchlist:update'])]
+    #[Assert\Choice(choices: ['auto', 'rdap', 'cnnic'])]
+    private string $queryProvider = 'auto';
 
     #[SerializedName('dsn')]
     #[ORM\Column(type: Types::JSON, nullable: true)]
@@ -289,6 +302,18 @@ class Watchlist
         return $this;
     }
 
+    public function isCloudAutoBuy(): bool
+    {
+        return $this->cloudAutoBuy;
+    }
+
+    public function setCloudAutoBuy(bool $enabled): static
+    {
+        $this->cloudAutoBuy = $enabled;
+
+        return $this;
+    }
+
     public function getConnector(): ?Connector
     {
         return $this->connector;
@@ -296,6 +321,9 @@ class Watchlist
 
     public function setConnector(?Connector $connector): static
     {
+        if (null === $connector) {
+            $this->cloudAutoBuy = false;
+        }
         $this->connector = $connector;
 
         return $this;
@@ -321,6 +349,45 @@ class Watchlist
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getNotificationEmail(): ?string
+    {
+        return $this->notificationEmail;
+    }
+
+    public function setNotificationEmail(?string $notificationEmail): static
+    {
+        $addresses = [];
+        foreach (preg_split('/[,，;；\r\n]+/u', $notificationEmail ?? '') as $part) {
+            $address = trim($part);
+            if ('' !== $address) {
+                $addresses[strtolower($address)] ??= $address;
+            }
+        }
+        $this->notificationEmail = $addresses ? implode(',', $addresses) : null;
+
+        return $this;
+    }
+
+    /** @return list<string> */
+    #[\Symfony\Component\Serializer\Attribute\Ignore]
+    #[Assert\All([new Assert\Email(message: '请输入有效的收件邮箱'), new Assert\Length(max: 255)])]
+    public function getNotificationAddresses(): array
+    {
+        return null === $this->notificationEmail ? [] : explode(',', $this->notificationEmail);
+    }
+
+    public function getQueryProvider(): string
+    {
+        return $this->queryProvider;
+    }
+
+    public function setQueryProvider(string $queryProvider): static
+    {
+        $this->queryProvider = $queryProvider;
 
         return $this;
     }

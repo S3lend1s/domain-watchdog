@@ -9,7 +9,6 @@ use App\Message\ProcessWatchlist;
 use App\Message\UpdateDomain;
 use App\Repository\DomainRepository;
 use App\Repository\WatchlistRepository;
-use App\Service\Provider\AbstractProvider;
 use App\Service\Provider\CheckDomainProviderInterface;
 use App\Service\RDAPService;
 use Psr\Log\LoggerInterface;
@@ -39,14 +38,19 @@ final readonly class ProcessWatchlistHandler
         /** @var Watchlist $watchlist */
         $watchlist = $this->watchlistRepository->findOneBy(['token' => $message->watchlistToken]);
 
+        if (!$watchlist?->isEnabled()) {
+            return;
+        }
+
         $this->logger->debug('Domain names listed in the Watchlist will be updated', [
             'watchlist' => $message->watchlistToken,
         ]);
 
-        /** @var AbstractProvider $connectorProvider */
         $connectorProvider = $this->getConnectorProvider($watchlist);
 
-        if ($connectorProvider instanceof CheckDomainProviderInterface) {
+        if ($connectorProvider instanceof \App\Service\Cloud\CloudRegistrar) {
+            $connectorProvider->process($watchlist);
+        } elseif ($connectorProvider instanceof CheckDomainProviderInterface) {
             $this->logger->debug('Watchlist is linked to a connector', [
                 'watchlist' => $watchlist->getToken(),
                 'connector' => $watchlist->getConnector()->getId(),
@@ -71,7 +75,9 @@ final readonly class ProcessWatchlistHandler
                 $this->bus->dispatch(new OrderDomain($watchlist->getToken(), $domain->getLdhName(), $domain->getUpdatedAt()));
             }
 
-            return;
+            if (null === $watchlist->getNotificationEmail()) {
+                return;
+            }
         }
 
         /*
@@ -83,7 +89,12 @@ final readonly class ProcessWatchlistHandler
 
         /** @var Domain $domain */
         foreach ($watchlist->getDomains()->filter(fn ($domain) => $this->RDAPService->isToBeUpdated($domain, false, null !== $watchlist->getConnector())) as $domain) {
-            $this->bus->dispatch(new UpdateDomain($domain->getLdhName(), $watchlist->getToken(), false));
+            $this->bus->dispatch(new UpdateDomain(
+                $domain->getLdhName(),
+                $watchlist->getToken(),
+                false,
+                $connectorProvider instanceof CheckDomainProviderInterface,
+            ));
         }
     }
 

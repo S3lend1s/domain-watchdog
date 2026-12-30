@@ -1,3 +1,4 @@
+import CloudConnectorForm from './forms/CloudConnectorForm'
 import {ConnectorProvider} from '../api/connectors'
 import OvhCloudConnectorForm from "./forms/OvhCloudConnectorForm"
 import type {FormInstance} from "antd"
@@ -21,6 +22,8 @@ export type ProviderConfig = {
 }
 
 export const providersConfig: Record<ConnectorProvider, ProviderConfig> = {
+    [ConnectorProvider.阿里云]: {form: CloudConnectorForm},
+    [ConnectorProvider.腾讯云]: {form: CloudConnectorForm},
     [ConnectorProvider.OVHcloud]: {
         tosLink: 'https://www.ovhcloud.com/en/terms-and-conditions/contracts/',
         form: OvhCloudConnectorForm

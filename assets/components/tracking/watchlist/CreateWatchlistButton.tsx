@@ -22,6 +22,7 @@ export function CreateWatchlistButton({onUpdateWatchlist, connectors}: {
     const showDrawer = () => setOpen(true)
 
     const onClose = () => {
+        form.setFieldValue('cloudAutoBuy', false)
         setOpen(false)
         setLoading(false)
     }

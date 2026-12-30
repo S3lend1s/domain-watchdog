@@ -57,7 +57,9 @@ readonly class ConnectorCreateProcessor implements ProcessorInterface
         }
         $authData = $data->getAuthData();
 
-        if (ConnectorProvider::EPP === $provider) {
+        if ($provider->isCloud()) {
+            $this->locator->get($provider->getConnectorProvider())->validate($data);
+        } elseif (ConnectorProvider::EPP === $provider) {
             $filesystem = new Filesystem();
             $directory = EppClientProvider::buildEppCertificateFolder($this->kernel->getProjectDir(), $data->getId());
             unset($authData['file_certificate_pem'], $authData['file_certificate_key']); // Prevent alteration from user

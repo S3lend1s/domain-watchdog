@@ -8,6 +8,7 @@ final class DetectDomainChange
         public string $watchlistToken,
         public string $ldhName,
         public \DateTimeImmutable $updatedAt,
+        public array $changes = [],
     ) {
     }
 }

@@ -12,6 +12,7 @@ use App\Exception\TldNotSupportedException;
 use App\Exception\UnknownRdapServerException;
 use App\Message\DetectDomainChange;
 use App\Repository\DomainRepository;
+use App\Service\DomainSnapshot;
 use App\Service\RDAPService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\OptimisticLockException;
@@ -38,6 +39,7 @@ readonly class AutoRegisterDomainProvider implements ProviderInterface
 {
     public function __construct(
         private RDAPService $RDAPService,
+        private DomainSnapshot $snapshot,
         private KernelInterface $kernel,
         private ParameterBagInterface $parameterBag,
         private RateLimiterFactory $userRdapRequestsLimiter,
@@ -124,8 +126,15 @@ readonly class AutoRegisterDomainProvider implements ProviderInterface
         $updatedAt = null === $domain ? new \DateTimeImmutable('now') : $domain->getUpdatedAt();
 
         try {
-            $domain = $this->RDAPService->registerDomain($idnDomain);
+            $before = $domain ? $this->snapshot->capture($domain) : [];
+            $provider = $fromWatchlist && $request ? ($request->getPayload()->get('queryProvider') ?? 'auto') : 'auto';
+            $domain = $this->RDAPService->registerDomain($idnDomain, $provider);
         } catch (DomainNotFoundException $exception) {
+            if ($domain && $domain->getDeleted() && '已注册' === ($before['注册状态'] ?? null)) {
+                foreach ($domain->getWatchlists() as $subscriber) {
+                    $this->bus->dispatch(new DetectDomainChange($subscriber->getToken(), $idnDomain, $updatedAt, ['注册状态：已注册 → 无注册记录']));
+                }
+            }
             if (!$fromWatchlist) {
                 throw $exception;
             }
@@ -149,12 +158,13 @@ readonly class AutoRegisterDomainProvider implements ProviderInterface
             $lock->release();
         }
 
+        $changes = $before ? $this->snapshot->changes($before, $domain) : [];
         $randomizer = new Randomizer();
         $watchlists = $randomizer->shuffleArray($domain->getWatchlists()->toArray());
 
         /** @var Watchlist $watchlist */
         foreach ($watchlists as $watchlist) {
-            $this->bus->dispatch(new DetectDomainChange($watchlist->getToken(), $domain->getLdhName(), $updatedAt));
+            $this->bus->dispatch(new DetectDomainChange($watchlist->getToken(), $domain->getLdhName(), $updatedAt, $changes));
         }
 
         return $domain->setExpiresInDays($this->RDAPService->getExpiresInDays($domain));

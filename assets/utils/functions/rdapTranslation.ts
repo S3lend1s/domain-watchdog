@@ -125,3 +125,22 @@ export const icannAccreditationTranslation = () => ({
     Accredited: t`Accredited`,
     Reserved: t`Reserved`
 })
+
+const statusLabels: Record<string, string> = {
+    active: '正常', inactive: '未激活', validated: '已验证',
+    'pending create': '待创建', 'pending renew': '待续费', 'pending transfer': '待转移',
+    'pending update': '待更新', 'pending delete': '待删除', 'pending restore': '待恢复',
+    'add period': '注册宽限期', 'auto renew period': '自动续费宽限期',
+    'renew period': '续费宽限期', 'redemption period': '赎回宽限期', 'transfer period': '转移宽限期',
+    'client delete prohibited': '注册商禁止删除', 'client hold': '注册商暂停解析',
+    'client renew prohibited': '注册商禁止续费', 'client transfer prohibited': '注册商禁止转移',
+    'client update prohibited': '注册商禁止更新', 'server delete prohibited': '注册局禁止删除',
+    'server renew prohibited': '注册局禁止续费', 'server transfer prohibited': '注册局禁止转移',
+    'server update prohibited': '注册局禁止更新', 'server hold': '注册局暂停解析',
+    'renew prohibited': '禁止续费', 'update prohibited': '禁止更新',
+    'transfer prohibited': '禁止转移', 'delete prohibited': '禁止删除',
+    proxy: '代理注册', private: '不公开', removed: '已移除', obscured: '已脱敏',
+    associated: '已关联', locked: '已锁定', administrative: '管理性分配', reserved: '已预留'
+}
+
+export const rdapStatusLabel = (status: string) => statusLabels[status] ?? status

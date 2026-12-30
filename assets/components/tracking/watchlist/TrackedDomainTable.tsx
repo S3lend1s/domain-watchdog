@@ -5,7 +5,7 @@ import {getTrackedDomainList} from '../../../utils/api'
 import {Button, Empty, Flex, Result, Skeleton, Table, Tag, Tooltip} from 'antd'
 import {t} from 'ttag'
 import type {ColumnType} from 'antd/es/table'
-import {rdapStatusCodeDetailTranslation} from '../../../utils/functions/rdapTranslation'
+import {rdapStatusCodeDetailTranslation, rdapStatusLabel} from '../../../utils/functions/rdapTranslation'
 import {eppStatusCodeToColor} from '../../../utils/functions/eppStatusCodeToColor'
 import {Link} from 'react-router-dom'
 import {
@@ -30,7 +30,7 @@ export function TrackedDomainTable() {
             title={t`At least one domain name is in redemption period and will potentially be deleted soon`}
             key="redeptionNotice"
         >
-            <Tag color={eppStatusCodeToColor('redemption period')}>redemption period</Tag>
+            <Tag color={eppStatusCodeToColor('redemption period')}>赎回宽限期</Tag>
         </Tooltip>
     )
 
@@ -39,7 +39,7 @@ export function TrackedDomainTable() {
             title={t`At least one domain name is pending deletion and will soon become available for registration again`}
             key="pendingDeleteNotice"
         >
-            <Tag color={eppStatusCodeToColor('pending delete')}>pending delete</Tag>
+            <Tag color={eppStatusCodeToColor('pending delete')}>待删除</Tag>
         </Tooltip>
     )
 
@@ -78,16 +78,16 @@ export function TrackedDomainTable() {
                 return {
                     key: d.ldhName,
                     ldhName: <DomainToTag domain={d}/>,
-                    expirationDate: expirationDate && !d.deleted ? new Date(expirationDate).toLocaleString() : '-',
+                    expirationDate: expirationDate && !d.deleted ? new Date(expirationDate).toLocaleString('zh-CN') : '-',
                     status: (d.deleted ? [] : (d.status ?? [])).map(s => <Tooltip
                             key={s}
                             placement='bottomLeft'
                             title={rdapStatusCodeDetailTranslated[s as keyof typeof rdapStatusCodeDetailTranslated] || undefined}
                         >
-                            <Tag color={eppStatusCodeToColor(s)}>{s}</Tag>
+                            <Tag color={eppStatusCodeToColor(s)}>{rdapStatusLabel(s)}</Tag>
                         </Tooltip>
                     ),
-                    updatedAt: new Date(d.updatedAt).toLocaleString(),
+                    updatedAt: new Date(d.updatedAt).toLocaleString('zh-CN'),
                     rawDomain: d,
                     options: d.deleted ? '-' : <Flex wrap justify='space-evenly' align='center' gap='4px 0'>
                         <Tooltip title={t`Registry Lock`}>
@@ -256,7 +256,7 @@ export function TrackedDomainTable() {
                     title={rdapStatusCodeDetailTranslated[s as keyof typeof rdapStatusCodeDetailTranslated] || undefined}
                     key={s}
                 >
-                    <Tag color={eppStatusCodeToColor(s)}>{s}</Tag>
+                    <Tag color={eppStatusCodeToColor(s)}>{rdapStatusLabel(s)}</Tag>
                 </Tooltip>,
                 value: s
             })),

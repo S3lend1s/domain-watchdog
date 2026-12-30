@@ -1,3 +1,4 @@
+import zhCN from 'antd/locale/zh_CN'
 import {Alert, Button, ConfigProvider, Drawer, Flex, Layout, message, theme, Typography} from 'antd'
 import {Link, Navigate, Route, Routes, useLocation, useNavigate} from 'react-router-dom'
 import TextPage from './pages/TextPage'
@@ -122,7 +123,7 @@ export default function App(): React.ReactElement {
     }, [])
 
     return (
-        <ConfigProvider
+        <ConfigProvider locale={zhCN}
             theme={{
                 algorithm: darkMode ? theme.darkAlgorithm : undefined
             }}

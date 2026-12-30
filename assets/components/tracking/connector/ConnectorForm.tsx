@@ -1,7 +1,7 @@
 import type {FormInstance} from 'antd'
 import {Button, Card, Col, Form, Input, Row, Steps, Typography} from 'antd'
 import type {Connector} from '../../../utils/api/connectors'
-import {ConnectorProvider} from '../../../utils/api/connectors'
+import {ConnectorProvider, isCloudProvider} from '../../../utils/api/connectors'
 import React, {useState} from 'react'
 import {t} from "ttag"
 import {BankOutlined, LockOutlined, SignatureOutlined} from "@ant-design/icons"
@@ -11,6 +11,7 @@ import DefaultConnectorFormItems from "../../../utils/providers/forms/DefaultCon
 export function ConnectorForm({form, onCreate}: { form: FormInstance, onCreate: (values: Connector) => void }) {
     const [provider, setProvider] = useState<ConnectorProvider>()
     const [current, setCurrent] = useState(0)
+    const cloud = isCloudProvider(provider)
     const ProviderForm = provider !== undefined ? providersConfig[provider].form : undefined
     const next = () => setCurrent(current + 1)
     const prev = () => setCurrent(current - 1)
@@ -42,7 +43,7 @@ export function ConnectorForm({form, onCreate}: { form: FormInstance, onCreate: 
                     disabled: current < 2
                 },
                 {
-                    title: t`Consent`,
+                    title: cloud ? '确认' : t`Consent`,
                     icon: <SignatureOutlined/>,
                     disabled: current < 1
                 }
@@ -58,6 +59,7 @@ export function ConnectorForm({form, onCreate}: { form: FormInstance, onCreate: 
                                         hoverable
                                         style={{textAlign: "center"}}
                                         onClick={() => {
+                                            if (form.getFieldValue('provider') !== provider) form.resetFields()
                                             setProvider(provider as ConnectorProvider)
                                             next()
                                         }}
@@ -77,7 +79,9 @@ export function ConnectorForm({form, onCreate}: { form: FormInstance, onCreate: 
                     {ProviderForm && <ProviderForm form={form}/>}
                 </div>
                 <div hidden={current !== 2}>
-                    {provider && <DefaultConnectorFormItems tosLink={providersConfig[provider].tosLink}/>}
+                    {cloud ? <Typography.Paragraph>
+                        创建后默认仅查询域名可注册性。自动购买需在每个监控列表中单独开启，开启后可能立即扣款。
+                    </Typography.Paragraph> : provider && <DefaultConnectorFormItems tosLink={providersConfig[provider].tosLink}/>}
                 </div>
 
                 <div style={{marginTop: 24}}>
@@ -87,7 +91,7 @@ export function ConnectorForm({form, onCreate}: { form: FormInstance, onCreate: 
                         </Button>
                     }
                     {current === 1 &&
-                        <Button type="primary" onClick={() => next()}>
+                        <Button type="primary" onClick={() => cloud ? form.validateFields().then(next, () => undefined) : next()}>
                             {t`Next`}
                         </Button>
                     }
